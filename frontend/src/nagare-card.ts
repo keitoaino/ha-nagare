@@ -26,6 +26,7 @@ const DEFAULTS = {
   show_speeds: true,
   show_filters: true,
   show_progress: true,
+  scrollable: false,
 };
 
 const FILTERS: { id: FilterId; kinds: TorrentKind[] }[] = [
@@ -144,9 +145,31 @@ export class NagareCard extends LitElement {
     this.dropSubscription();
   }
 
+  private get visibleRows(): number {
+    return Math.max(1, Number(this.config.max_items) || DEFAULTS.max_items);
+  }
+
   protected updated(changed: PropertyValues): void {
     if (changed.has('hass') && !this.unsubscribe) {
       this.resubscribe();
+    }
+    this.fitScrollHeight();
+  }
+
+  // Rows differ in height by layout and options, so the scroll area is sized from a
+  // rendered row rather than a fixed pixel value.
+  private fitScrollHeight(): void {
+    const container = this.renderRoot.querySelector<HTMLElement>('.rows.is-scrollable');
+    const rows = container?.querySelectorAll<HTMLElement>('.row, .compact-row');
+    if (!container || !rows?.length) {
+      return;
+    }
+    // Every row after the first carries a 1px divider, so it is measured separately.
+    const firstHeight = rows[0].getBoundingClientRect().height;
+    const otherHeight = rows[1]?.getBoundingClientRect().height ?? firstHeight;
+    const height = `${Math.ceil(firstHeight + otherHeight * (this.visibleRows - 1))}px`;
+    if (container.style.maxHeight !== height) {
+      container.style.maxHeight = height;
     }
   }
 
@@ -332,7 +355,8 @@ export class NagareCard extends LitElement {
     const matching = this.sortTorrents(
       (payload?.torrents ?? []).filter((torrent) => activeFilter.kinds.includes(torrent.kind)),
     );
-    const shown = matching.slice(0, Math.max(1, Number(this.config.max_items) || DEFAULTS.max_items));
+    const isScrollable = this.config.scrollable === true;
+    const shown = isScrollable ? matching : matching.slice(0, this.visibleRows);
     const total = Math.max(this.filterCount(activeFilter), matching.length);
 
     return html`
@@ -349,12 +373,14 @@ export class NagareCard extends LitElement {
                 ${this.config.show_filters ? this.renderChips(activeFilter.id) : nothing}
                 ${shown.length === 0
                   ? this.renderEmpty(activeFilter.id)
-                  : this.config.layout === 'compact'
-                    ? this.renderCompactRows(shown)
-                    : this.renderFullRows(shown)}
-                ${shown.length > 0 && total > shown.length
+                  : html`<div class="rows ${isScrollable ? 'is-scrollable' : ''}">
+                      ${this.config.layout === 'compact' ? this.renderCompactRows(shown) : this.renderFullRows(shown)}
+                    </div>`}
+                ${shown.length > 0 && (total > shown.length || (isScrollable && shown.length > this.visibleRows))
                   ? html`<div class="footer secondary numeric">
-                      ${this.localize('card.showing', { shown: shown.length, total })}
+                      ${total > shown.length
+                        ? this.localize('card.showing', { shown: shown.length, total })
+                        : this.localize('card.count', { count: total })}
                     </div>`
                   : nothing}
               `}
@@ -382,7 +408,7 @@ export class NagareCard extends LitElement {
             <button
               class="chip"
               aria-pressed=${filter.id === activeId ? 'true' : 'false'}
-              @click=${() => (this.activeFilter = filter.id)}
+              @click=${() => this.pickFilter(filter.id)}
             >
               ${this.localize(`filter.${filter.id}`)} <span class="count numeric">${this.filterCount(filter)}</span>
             </button>
@@ -390,6 +416,11 @@ export class NagareCard extends LitElement {
         )}
       </div>
     `;
+  }
+
+  private pickFilter(filterId: FilterId): void {
+    this.activeFilter = filterId;
+    this.renderRoot.querySelector('.rows')?.scrollTo({ top: 0 });
   }
 
   private renderEmpty(filterId: FilterId): TemplateResult {

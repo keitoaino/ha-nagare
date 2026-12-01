@@ -53,7 +53,10 @@ max_items: 8
 show_speeds: true
 show_filters: true
 show_progress: true
+scrollable: false # true shows every torrent, scrolling inside max_items rows
 ```
+
+To scroll through every torrent instead of cutting the list off, turn on `scrollable` and raise "Torrents available to the card" in the integration's options above your torrent count.
 
 All options are also in the visual editor. The card only uses Home Assistant's theme variables, so it follows whatever theme you use.
 

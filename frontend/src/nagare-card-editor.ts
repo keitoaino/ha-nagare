@@ -25,6 +25,7 @@ function buildSchema(localize: Localize) {
     { name: 'show_speeds', selector: { boolean: {} } },
     { name: 'show_filters', selector: { boolean: {} } },
     { name: 'show_progress', selector: { boolean: {} } },
+    { name: 'scrollable', selector: { boolean: {} } },
   ];
 }
 
@@ -36,6 +37,7 @@ const FORM_DEFAULTS: Partial<NagareCardConfig> = {
   show_speeds: true,
   show_filters: true,
   show_progress: true,
+  scrollable: false,
 };
 
 export class NagareCardEditor extends LitElement {

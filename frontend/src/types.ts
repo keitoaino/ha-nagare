@@ -14,6 +14,7 @@ export interface NagareCardConfig {
   show_speeds?: boolean;
   show_filters?: boolean;
   show_progress?: boolean;
+  scrollable?: boolean;
 }
 
 export interface Torrent {

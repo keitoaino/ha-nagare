@@ -4,7 +4,8 @@
     "description": "Torrents, speeds and controls for a Deluge server.",
     "connecting": "Connecting…",
     "filter_group": "Filter torrents",
-    "showing": "Showing {shown} of {total}"
+    "showing": "Showing {shown} of {total}",
+    "count": "{count} torrents"
   },
   "filter": {
     "all": "All",
@@ -69,9 +70,10 @@
     "sort_name": "Name",
     "sort_progress": "Progress",
     "sort_added": "Recently added",
-    "max_items": "Maximum items",
+    "max_items": "Maximum items (visible rows when scrollable)",
     "show_speeds": "Show speeds in the header",
     "show_filters": "Show filter chips",
-    "show_progress": "Show progress bars"
+    "show_progress": "Show progress bars",
+    "scrollable": "Scrollable list with all torrents"
   }
 }

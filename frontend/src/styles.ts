@@ -189,6 +189,13 @@ export const cardStyles = css`
     font-size: 12.5px;
   }
 
+  .rows.is-scrollable {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--primary-text-color) 24%, transparent) transparent;
+  }
+
   .row {
     display: flex;
     align-items: center;

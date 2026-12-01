@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const U = globalThis, Y = U.ShadowRoot && (U.ShadyCSS === void 0 || U.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, X = Symbol(), re = /* @__PURE__ */ new WeakMap();
-let ye = class {
+let _e = class {
   constructor(e, t, s) {
     if (this._$cssResult$ = !0, s !== X) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = e, this.t = t;
@@ -22,13 +22,13 @@ let ye = class {
     return this.cssText;
   }
 };
-const ze = (r) => new ye(typeof r == "string" ? r : r + "", void 0, X), be = (r, ...e) => {
+const ze = (r) => new _e(typeof r == "string" ? r : r + "", void 0, X), be = (r, ...e) => {
   const t = r.length === 1 ? r[0] : e.reduce((s, i, n) => s + ((o) => {
     if (o._$cssResult$ === !0) return o.cssText;
     if (typeof o == "number") return o;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + o + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(i) + r[n + 1], r[0]);
-  return new ye(t, r, X);
+  return new _e(t, r, X);
 }, Ce = (r, e) => {
   if (Y) r.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
   else for (const t of e) {
@@ -45,10 +45,10 @@ const ze = (r) => new ye(typeof r == "string" ? r : r + "", void 0, X), be = (r,
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Me, defineProperty: Pe, getOwnPropertyDescriptor: Te, getOwnPropertyNames: Re, getOwnPropertySymbols: Oe, getPrototypeOf: Ue } = Object, D = globalThis, oe = D.trustedTypes, Ne = oe ? oe.emptyScript : "", He = D.reactiveElementPolyfillSupport, z = (r, e) => r, G = { toAttribute(r, e) {
+const { is: Me, defineProperty: Pe, getOwnPropertyDescriptor: Re, getOwnPropertyNames: Te, getOwnPropertySymbols: Oe, getPrototypeOf: Ue } = Object, D = globalThis, oe = D.trustedTypes, He = oe ? oe.emptyScript : "", Ne = D.reactiveElementPolyfillSupport, z = (r, e) => r, G = { toAttribute(r, e) {
   switch (e) {
     case Boolean:
-      r = r ? Ne : null;
+      r = r ? He : null;
       break;
     case Object:
     case Array:
@@ -89,7 +89,7 @@ let x = class extends HTMLElement {
     }
   }
   static getPropertyDescriptor(e, t, s) {
-    const { get: i, set: n } = Te(this.prototype, e) ?? { get() {
+    const { get: i, set: n } = Re(this.prototype, e) ?? { get() {
       return this[t];
     }, set(o) {
       this[t] = o;
@@ -110,7 +110,7 @@ let x = class extends HTMLElement {
   static finalize() {
     if (this.hasOwnProperty(z("finalized"))) return;
     if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(z("properties"))) {
-      const t = this.properties, s = [...Re(t), ...Oe(t)];
+      const t = this.properties, s = [...Te(t), ...Oe(t)];
       for (const i of s) this.createProperty(i, t[i]);
     }
     const e = this[Symbol.metadata];
@@ -256,59 +256,59 @@ let x = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-x.elementStyles = [], x.shadowRootOptions = { mode: "open" }, x[z("elementProperties")] = /* @__PURE__ */ new Map(), x[z("finalized")] = /* @__PURE__ */ new Map(), He?.({ ReactiveElement: x }), (D.reactiveElementVersions ??= []).push("2.1.2");
+x.elementStyles = [], x.shadowRootOptions = { mode: "open" }, x[z("elementProperties")] = /* @__PURE__ */ new Map(), x[z("finalized")] = /* @__PURE__ */ new Map(), Ne?.({ ReactiveElement: x }), (D.reactiveElementVersions ??= []).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ee = globalThis, le = (r) => r, N = ee.trustedTypes, de = N ? N.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, xe = "$lit$", $ = `lit$${Math.random().toFixed(9).slice(2)}$`, Ae = "?" + $, Le = `<${Ae}>`, w = document, M = () => w.createComment(""), P = (r) => r === null || typeof r != "object" && typeof r != "function", te = Array.isArray, Ie = (r) => te(r) || typeof r?.[Symbol.iterator] == "function", q = `[ 	
-\f\r]`, k = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ce = /-->/g, he = />/g, _ = RegExp(`>|${q}(?:([^\\s"'>=/]+)(${q}*=${q}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), ue = /'/g, pe = /"/g, Se = /^(?:script|style|textarea|title)$/i, Ee = (r) => (e, ...t) => ({ _$litType$: r, strings: e, values: t }), h = Ee(1), De = Ee(2), S = Symbol.for("lit-noChange"), d = Symbol.for("lit-nothing"), ge = /* @__PURE__ */ new WeakMap(), b = w.createTreeWalker(w, 129);
+const ee = globalThis, le = (r) => r, H = ee.trustedTypes, ce = H ? H.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, xe = "$lit$", $ = `lit$${Math.random().toFixed(9).slice(2)}$`, Ae = "?" + $, Le = `<${Ae}>`, w = document, M = () => w.createComment(""), P = (r) => r === null || typeof r != "object" && typeof r != "function", te = Array.isArray, Ie = (r) => te(r) || typeof r?.[Symbol.iterator] == "function", q = `[ 	
+\f\r]`, k = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, de = /-->/g, he = />/g, y = RegExp(`>|${q}(?:([^\\s"'>=/]+)(${q}*=${q}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), ue = /'/g, pe = /"/g, Se = /^(?:script|style|textarea|title)$/i, Ee = (r) => (e, ...t) => ({ _$litType$: r, strings: e, values: t }), h = Ee(1), De = Ee(2), S = Symbol.for("lit-noChange"), c = Symbol.for("lit-nothing"), ge = /* @__PURE__ */ new WeakMap(), b = w.createTreeWalker(w, 129);
 function ke(r, e) {
   if (!te(r) || !r.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return de !== void 0 ? de.createHTML(e) : e;
+  return ce !== void 0 ? ce.createHTML(e) : e;
 }
 const je = (r, e) => {
   const t = r.length - 1, s = [];
   let i, n = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", o = k;
   for (let l = 0; l < t; l++) {
     const a = r[l];
-    let u, p, c = -1, m = 0;
-    for (; m < a.length && (o.lastIndex = m, p = o.exec(a), p !== null); ) m = o.lastIndex, o === k ? p[1] === "!--" ? o = ce : p[1] !== void 0 ? o = he : p[2] !== void 0 ? (Se.test(p[2]) && (i = RegExp("</" + p[2], "g")), o = _) : p[3] !== void 0 && (o = _) : o === _ ? p[0] === ">" ? (o = i ?? k, c = -1) : p[1] === void 0 ? c = -2 : (c = o.lastIndex - p[2].length, u = p[1], o = p[3] === void 0 ? _ : p[3] === '"' ? pe : ue) : o === pe || o === ue ? o = _ : o === ce || o === he ? o = k : (o = _, i = void 0);
-    const f = o === _ && r[l + 1].startsWith("/>") ? " " : "";
-    n += o === k ? a + Le : c >= 0 ? (s.push(u), a.slice(0, c) + xe + a.slice(c) + $ + f) : a + $ + (c === -2 ? l : f);
+    let u, p, d = -1, m = 0;
+    for (; m < a.length && (o.lastIndex = m, p = o.exec(a), p !== null); ) m = o.lastIndex, o === k ? p[1] === "!--" ? o = de : p[1] !== void 0 ? o = he : p[2] !== void 0 ? (Se.test(p[2]) && (i = RegExp("</" + p[2], "g")), o = y) : p[3] !== void 0 && (o = y) : o === y ? p[0] === ">" ? (o = i ?? k, d = -1) : p[1] === void 0 ? d = -2 : (d = o.lastIndex - p[2].length, u = p[1], o = p[3] === void 0 ? y : p[3] === '"' ? pe : ue) : o === pe || o === ue ? o = y : o === de || o === he ? o = k : (o = y, i = void 0);
+    const f = o === y && r[l + 1].startsWith("/>") ? " " : "";
+    n += o === k ? a + Le : d >= 0 ? (s.push(u), a.slice(0, d) + xe + a.slice(d) + $ + f) : a + $ + (d === -2 ? l : f);
   }
   return [ke(r, n + (r[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), s];
 };
-class T {
+class R {
   constructor({ strings: e, _$litType$: t }, s) {
     let i;
     this.parts = [];
     let n = 0, o = 0;
     const l = e.length - 1, a = this.parts, [u, p] = je(e, t);
-    if (this.el = T.createElement(u, s), b.currentNode = this.el.content, t === 2 || t === 3) {
-      const c = this.el.content.firstChild;
-      c.replaceWith(...c.childNodes);
+    if (this.el = R.createElement(u, s), b.currentNode = this.el.content, t === 2 || t === 3) {
+      const d = this.el.content.firstChild;
+      d.replaceWith(...d.childNodes);
     }
     for (; (i = b.nextNode()) !== null && a.length < l; ) {
       if (i.nodeType === 1) {
-        if (i.hasAttributes()) for (const c of i.getAttributeNames()) if (c.endsWith(xe)) {
-          const m = p[o++], f = i.getAttribute(c).split($), O = /([.?@])?(.*)/.exec(m);
-          a.push({ type: 1, index: n, name: O[2], strings: f, ctor: O[1] === "." ? Be : O[1] === "?" ? Fe : O[1] === "@" ? We : j }), i.removeAttribute(c);
-        } else c.startsWith($) && (a.push({ type: 6, index: n }), i.removeAttribute(c));
+        if (i.hasAttributes()) for (const d of i.getAttributeNames()) if (d.endsWith(xe)) {
+          const m = p[o++], f = i.getAttribute(d).split($), O = /([.?@])?(.*)/.exec(m);
+          a.push({ type: 1, index: n, name: O[2], strings: f, ctor: O[1] === "." ? Be : O[1] === "?" ? Fe : O[1] === "@" ? We : j }), i.removeAttribute(d);
+        } else d.startsWith($) && (a.push({ type: 6, index: n }), i.removeAttribute(d));
         if (Se.test(i.tagName)) {
-          const c = i.textContent.split($), m = c.length - 1;
+          const d = i.textContent.split($), m = d.length - 1;
           if (m > 0) {
-            i.textContent = N ? N.emptyScript : "";
-            for (let f = 0; f < m; f++) i.append(c[f], M()), b.nextNode(), a.push({ type: 2, index: ++n });
-            i.append(c[m], M());
+            i.textContent = H ? H.emptyScript : "";
+            for (let f = 0; f < m; f++) i.append(d[f], M()), b.nextNode(), a.push({ type: 2, index: ++n });
+            i.append(d[m], M());
           }
         }
       } else if (i.nodeType === 8) if (i.data === Ae) a.push({ type: 2, index: n });
       else {
-        let c = -1;
-        for (; (c = i.data.indexOf($, c + 1)) !== -1; ) a.push({ type: 7, index: n }), c += $.length - 1;
+        let d = -1;
+        for (; (d = i.data.indexOf($, d + 1)) !== -1; ) a.push({ type: 7, index: n }), d += $.length - 1;
       }
       n++;
     }
@@ -341,7 +341,7 @@ class qe {
     for (; a !== void 0; ) {
       if (o === a.index) {
         let u;
-        a.type === 2 ? u = new R(n, n.nextSibling, this, e) : a.type === 1 ? u = new a.ctor(n, a.name, a.strings, this, e) : a.type === 6 && (u = new Ve(n, this, e)), this._$AV.push(u), a = s[++l];
+        a.type === 2 ? u = new T(n, n.nextSibling, this, e) : a.type === 1 ? u = new a.ctor(n, a.name, a.strings, this, e) : a.type === 6 && (u = new Ve(n, this, e)), this._$AV.push(u), a = s[++l];
       }
       o !== a?.index && (n = b.nextNode(), o++);
     }
@@ -352,12 +352,12 @@ class qe {
     for (const s of this._$AV) s !== void 0 && (s.strings !== void 0 ? (s._$AI(e, s, t), t += s.strings.length - 2) : s._$AI(e[t])), t++;
   }
 }
-class R {
+class T {
   get _$AU() {
     return this._$AM?._$AU ?? this._$Cv;
   }
   constructor(e, t, s, i) {
-    this.type = 2, this._$AH = d, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = s, this.options = i, this._$Cv = i?.isConnected ?? !0;
+    this.type = 2, this._$AH = c, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = s, this.options = i, this._$Cv = i?.isConnected ?? !0;
   }
   get parentNode() {
     let e = this._$AA.parentNode;
@@ -371,7 +371,7 @@ class R {
     return this._$AB;
   }
   _$AI(e, t = this) {
-    e = E(this, e, t), P(e) ? e === d || e == null || e === "" ? (this._$AH !== d && this._$AR(), this._$AH = d) : e !== this._$AH && e !== S && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Ie(e) ? this.k(e) : this._(e);
+    e = E(this, e, t), P(e) ? e === c || e == null || e === "" ? (this._$AH !== c && this._$AR(), this._$AH = c) : e !== this._$AH && e !== S && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Ie(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -380,10 +380,10 @@ class R {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== d && P(this._$AH) ? this._$AA.nextSibling.data = e : this.T(w.createTextNode(e)), this._$AH = e;
+    this._$AH !== c && P(this._$AH) ? this._$AA.nextSibling.data = e : this.T(w.createTextNode(e)), this._$AH = e;
   }
   $(e) {
-    const { values: t, _$litType$: s } = e, i = typeof s == "number" ? this._$AC(e) : (s.el === void 0 && (s.el = T.createElement(ke(s.h, s.h[0]), this.options)), s);
+    const { values: t, _$litType$: s } = e, i = typeof s == "number" ? this._$AC(e) : (s.el === void 0 && (s.el = R.createElement(ke(s.h, s.h[0]), this.options)), s);
     if (this._$AH?._$AD === i) this._$AH.p(t);
     else {
       const n = new qe(i, this), o = n.u(this.options);
@@ -392,13 +392,13 @@ class R {
   }
   _$AC(e) {
     let t = ge.get(e.strings);
-    return t === void 0 && ge.set(e.strings, t = new T(e)), t;
+    return t === void 0 && ge.set(e.strings, t = new R(e)), t;
   }
   k(e) {
     te(this._$AH) || (this._$AH = [], this._$AR());
     const t = this._$AH;
     let s, i = 0;
-    for (const n of e) i === t.length ? t.push(s = new R(this.O(M()), this.O(M()), this, this.options)) : s = t[i], s._$AI(n), i++;
+    for (const n of e) i === t.length ? t.push(s = new T(this.O(M()), this.O(M()), this, this.options)) : s = t[i], s._$AI(n), i++;
     i < t.length && (this._$AR(s && s._$AB.nextSibling, i), t.length = i);
   }
   _$AR(e = this._$AA.nextSibling, t) {
@@ -419,7 +419,7 @@ class j {
     return this._$AM._$AU;
   }
   constructor(e, t, s, i, n) {
-    this.type = 1, this._$AH = d, this._$AN = void 0, this.element = e, this.name = t, this._$AM = i, this.options = n, s.length > 2 || s[0] !== "" || s[1] !== "" ? (this._$AH = Array(s.length - 1).fill(new String()), this.strings = s) : this._$AH = d;
+    this.type = 1, this._$AH = c, this._$AN = void 0, this.element = e, this.name = t, this._$AM = i, this.options = n, s.length > 2 || s[0] !== "" || s[1] !== "" ? (this._$AH = Array(s.length - 1).fill(new String()), this.strings = s) : this._$AH = c;
   }
   _$AI(e, t = this, s, i) {
     const n = this.strings;
@@ -428,12 +428,12 @@ class j {
     else {
       const l = e;
       let a, u;
-      for (e = n[0], a = 0; a < n.length - 1; a++) u = E(this, l[s + a], t, a), u === S && (u = this._$AH[a]), o ||= !P(u) || u !== this._$AH[a], u === d ? e = d : e !== d && (e += (u ?? "") + n[a + 1]), this._$AH[a] = u;
+      for (e = n[0], a = 0; a < n.length - 1; a++) u = E(this, l[s + a], t, a), u === S && (u = this._$AH[a]), o ||= !P(u) || u !== this._$AH[a], u === c ? e = c : e !== c && (e += (u ?? "") + n[a + 1]), this._$AH[a] = u;
     }
     o && !i && this.j(e);
   }
   j(e) {
-    e === d ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+    e === c ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 }
 class Be extends j {
@@ -441,7 +441,7 @@ class Be extends j {
     super(...arguments), this.type = 3;
   }
   j(e) {
-    this.element[this.name] = e === d ? void 0 : e;
+    this.element[this.name] = e === c ? void 0 : e;
   }
 }
 class Fe extends j {
@@ -449,7 +449,7 @@ class Fe extends j {
     super(...arguments), this.type = 4;
   }
   j(e) {
-    this.element.toggleAttribute(this.name, !!e && e !== d);
+    this.element.toggleAttribute(this.name, !!e && e !== c);
   }
 }
 class We extends j {
@@ -457,8 +457,8 @@ class We extends j {
     super(e, t, s, i, n), this.type = 5;
   }
   _$AI(e, t = this) {
-    if ((e = E(this, e, t, 0) ?? d) === S) return;
-    const s = this._$AH, i = e === d && s !== d || e.capture !== s.capture || e.once !== s.once || e.passive !== s.passive, n = e !== d && (s === d || i);
+    if ((e = E(this, e, t, 0) ?? c) === S) return;
+    const s = this._$AH, i = e === c && s !== c || e.capture !== s.capture || e.once !== s.once || e.passive !== s.passive, n = e !== c && (s === c || i);
     i && this.element.removeEventListener(this.name, this, s), n && this.element.addEventListener(this.name, this, e), this._$AH = e;
   }
   handleEvent(e) {
@@ -477,13 +477,13 @@ class Ve {
   }
 }
 const Ke = ee.litHtmlPolyfillSupport;
-Ke?.(T, R), (ee.litHtmlVersions ??= []).push("3.3.3");
+Ke?.(R, T), (ee.litHtmlVersions ??= []).push("3.3.3");
 const Ge = (r, e, t) => {
   const s = t?.renderBefore ?? e;
   let i = s._$litPart$;
   if (i === void 0) {
     const n = t?.renderBefore ?? null;
-    s._$litPart$ = i = new R(e.insertBefore(M(), n), n, void 0, t ?? {});
+    s._$litPart$ = i = new T(e.insertBefore(M(), n), n, void 0, t ?? {});
   }
   return i._$AI(r), i;
 };
@@ -520,25 +520,25 @@ const Ze = se.litElementPolyfillSupport;
 Ze?.({ LitElement: A });
 (se.litElementVersions ??= []).push("4.2.2");
 const C = 1024;
-function H(r, e, t) {
+function N(r, e, t) {
   return new Intl.NumberFormat(e, {
     minimumFractionDigits: t,
     maximumFractionDigits: t
   }).format(r);
 }
-function y(r, e) {
+function _(r, e) {
   const t = r / C;
-  return t >= C ? `${H(t / C, e, 1)} MB/s` : `${H(t, e, 0)} KB/s`;
+  return t >= C ? `${N(t / C, e, 1)} MB/s` : `${N(t, e, 0)} KB/s`;
 }
 function B(r, e) {
   const t = ["B", "KB", "MB", "GB", "TB", "PB"];
   let s = r, i = 0;
   for (; s >= C && i < t.length - 1; )
     s /= C, i += 1;
-  return `${H(s, e, i === 0 ? 0 : 1)} ${t[i]}`;
+  return `${N(s, e, i === 0 ? 0 : 1)} ${t[i]}`;
 }
 function me(r, e) {
-  return H(r, e, 2);
+  return N(r, e, 2);
 }
 function Je(r, e) {
   if (r <= 0)
@@ -569,7 +569,7 @@ const g = {
 function v(r, e, t = 1.8) {
   return De`<svg width=${e} height=${e} viewBox="0 0 24 24" fill="none" stroke-width=${t} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${r}></path></svg>`;
 }
-const Ye = { default_title: "Torrents", description: "Torrents, speeds and controls for a Deluge server.", connecting: "Connecting…", filter_group: "Filter torrents", showing: "Showing {shown} of {total}" }, Xe = { all: "All", downloading: "Downloading", seeding: "Seeding", paused: "Paused", error: "Errors" }, et = { no_server_title: "No server selected", no_server_detail: "Pick a Deluge server in the card settings.", not_found_title: "Server not found", not_found_detail: "This device is not a loaded Nagare server. Pick another one in the card settings.", unavailable_title: "Server unavailable", unavailable: "Unavailable", last_update: "Last update {time}", never_updated: "Never updated", retry: "Retry" }, tt = { title: "No torrents", all: "Add a torrent in Deluge to see it here.", filtered: "Nothing matches this filter." }, st = { pause: "Pause {name}", resume: "Resume {name}", done_of_size: "{done} of {size}", time_left: "{eta} left", seeds: "{count} seeds", ratio: "Ratio {ratio}", uploaded: "Uploaded {size}", queue_position: "Queue #{position}", queued: "Queued", checking: "Checking", paused: "Paused", error: "Error" }, it = { downloading: "Downloading", seeding: "Seeding", waiting: "Waiting", errors: "Errors" }, rt = { under_minute: "<1 min", minutes: "{minutes} min", hours: "{hours} h", hours_minutes: "{hours} h {minutes} min", days: "{days} d" }, nt = { device_id: "Device", title: "Title (optional)", layout: "Layout", layout_full: "Full list", layout_compact: "Compact list", layout_summary: "Summary tile", filter: "Default filter", sort: "Sort by", sort_attention: "Attention first", sort_name: "Name", sort_progress: "Progress", sort_added: "Recently added", max_items: "Maximum items", show_speeds: "Show speeds in the header", show_filters: "Show filter chips", show_progress: "Show progress bars" }, ot = {
+const Ye = { default_title: "Torrents", description: "Torrents, speeds and controls for a Deluge server.", connecting: "Connecting…", filter_group: "Filter torrents", showing: "Showing {shown} of {total}", count: "{count} torrents" }, Xe = { all: "All", downloading: "Downloading", seeding: "Seeding", paused: "Paused", error: "Errors" }, et = { no_server_title: "No server selected", no_server_detail: "Pick a Deluge server in the card settings.", not_found_title: "Server not found", not_found_detail: "This device is not a loaded Nagare server. Pick another one in the card settings.", unavailable_title: "Server unavailable", unavailable: "Unavailable", last_update: "Last update {time}", never_updated: "Never updated", retry: "Retry" }, tt = { title: "No torrents", all: "Add a torrent in Deluge to see it here.", filtered: "Nothing matches this filter." }, st = { pause: "Pause {name}", resume: "Resume {name}", done_of_size: "{done} of {size}", time_left: "{eta} left", seeds: "{count} seeds", ratio: "Ratio {ratio}", uploaded: "Uploaded {size}", queue_position: "Queue #{position}", queued: "Queued", checking: "Checking", paused: "Paused", error: "Error" }, it = { downloading: "Downloading", seeding: "Seeding", waiting: "Waiting", errors: "Errors" }, rt = { under_minute: "<1 min", minutes: "{minutes} min", hours: "{hours} h", hours_minutes: "{hours} h {minutes} min", days: "{days} d" }, nt = { device_id: "Device", title: "Title (optional)", layout: "Layout", layout_full: "Full list", layout_compact: "Compact list", layout_summary: "Summary tile", filter: "Default filter", sort: "Sort by", sort_attention: "Attention first", sort_name: "Name", sort_progress: "Progress", sort_added: "Recently added", max_items: "Maximum items (visible rows when scrollable)", show_speeds: "Show speeds in the header", show_filters: "Show filter chips", show_progress: "Show progress bars", scrollable: "Scrollable list with all torrents" }, ot = {
   card: Ye,
   filter: Xe,
   alert: et,
@@ -803,6 +803,13 @@ const lt = be`
     font-size: 12.5px;
   }
 
+  .rows.is-scrollable {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--primary-text-color) 24%, transparent) transparent;
+  }
+
   .row {
     display: flex;
     align-items: center;
@@ -1001,7 +1008,7 @@ function F(r, e, t) {
     }
   };
 }
-function dt(r) {
+function ct(r) {
   return [
     { name: "device_id", required: !0, selector: { device: { integration: "nagare" } } },
     { name: "title", selector: { text: {} } },
@@ -1011,17 +1018,19 @@ function dt(r) {
     { name: "max_items", selector: { number: { min: 1, max: 50, mode: "slider" } } },
     { name: "show_speeds", selector: { boolean: {} } },
     { name: "show_filters", selector: { boolean: {} } },
-    { name: "show_progress", selector: { boolean: {} } }
+    { name: "show_progress", selector: { boolean: {} } },
+    { name: "scrollable", selector: { boolean: {} } }
   ];
 }
-const ct = {
+const dt = {
   layout: "full",
   filter: "all",
   sort: "attention",
   max_items: 8,
   show_speeds: !0,
   show_filters: !0,
-  show_progress: !0
+  show_progress: !0,
+  scrollable: !1
 }, L = class L extends A {
   setConfig(e) {
     this.config = e;
@@ -1031,13 +1040,13 @@ const ct = {
   }
   render() {
     if (!this.hass || !this.config)
-      return d;
+      return c;
     const e = ie(this.hass.locale?.language ?? this.hass.language);
     return h`
       <ha-form
         .hass=${this.hass}
-        .data=${{ ...ct, ...this.config }}
-        .schema=${dt(e)}
+        .data=${{ ...dt, ...this.config }}
+        .schema=${ct(e)}
         .computeLabel=${(t) => e(`editor.${t.name}`)}
         @value-changed=${this.valueChanged}
       ></ha-form>
@@ -1066,7 +1075,8 @@ const W = {
   max_items: 8,
   show_speeds: !0,
   show_filters: !0,
-  show_progress: !0
+  show_progress: !0,
+  scrollable: !1
 }, V = [
   { id: "all", kinds: ["error", "downloading", "checking", "queued", "seeding", "paused"] },
   { id: "downloading", kinds: ["downloading", "checking", "queued"] },
@@ -1080,7 +1090,7 @@ const W = {
   queued: "var(--secondary-text-color)",
   checking: "var(--secondary-text-color)",
   error: "var(--error-color)"
-}, _e = {
+}, ye = {
   downloading: g.down,
   seeding: g.up,
   paused: g.pause,
@@ -1123,8 +1133,20 @@ const W = {
   disconnectedCallback() {
     super.disconnectedCallback(), this.dropSubscription();
   }
+  get visibleRows() {
+    return Math.max(1, Number(this.config.max_items) || W.max_items);
+  }
   updated(e) {
-    e.has("hass") && !this.unsubscribe && this.resubscribe();
+    e.has("hass") && !this.unsubscribe && this.resubscribe(), this.fitScrollHeight();
+  }
+  // Rows differ in height by layout and options, so the scroll area is sized from a
+  // rendered row rather than a fixed pixel value.
+  fitScrollHeight() {
+    const e = this.renderRoot.querySelector(".rows.is-scrollable"), t = e?.querySelectorAll(".row, .compact-row");
+    if (!e || !t?.length)
+      return;
+    const s = t[0].getBoundingClientRect().height, i = t[1]?.getBoundingClientRect().height ?? s, n = `${Math.ceil(s + i * (this.visibleRows - 1))}px`;
+    e.style.maxHeight !== n && (e.style.maxHeight = n);
   }
   dropSubscription() {
     this.unsubscribe?.then((e) => e()).catch(() => {
@@ -1192,14 +1214,14 @@ const W = {
       case "downloading": {
         const o = [
           t("row.done_of_size", { done: B(e.done, s), size: i }),
-          `↓ ${y(e.download_rate, s)}`
+          `↓ ${_(e.download_rate, s)}`
         ], l = Je(e.eta, t);
         return l && o.push(t("row.time_left", { eta: l })), o.push(t("row.seeds", { count: e.seeds })), o.join(" · ");
       }
       case "seeding":
         return [
           i,
-          `↑ ${y(e.upload_rate, s)}`,
+          `↑ ${_(e.upload_rate, s)}`,
           t("row.ratio", { ratio: me(e.ratio, s) }),
           t("row.uploaded", { size: B(e.uploaded, s) })
         ].join(" · ");
@@ -1216,7 +1238,7 @@ const W = {
   torrentMeta(e) {
     switch (e.kind) {
       case "downloading":
-        return `↓ ${y(e.download_rate, this.language)}`;
+        return `↓ ${_(e.download_rate, this.language)}`;
       case "seeding":
         return this.localize("row.ratio", { ratio: me(e.ratio, this.language) });
       case "queued":
@@ -1226,7 +1248,7 @@ const W = {
     }
   }
   render() {
-    return this.config ? this.config.device_id ? this.errorMessage ? this.renderAlert(this.localize("alert.not_found_title"), this.localize(this.errorMessage), !1) : this.config.layout === "summary" ? this.renderSummary() : this.renderList() : this.renderAlert(this.localize("alert.no_server_title"), this.localize("alert.no_server_detail"), !1) : d;
+    return this.config ? this.config.device_id ? this.errorMessage ? this.renderAlert(this.localize("alert.not_found_title"), this.localize(this.errorMessage), !1) : this.config.layout === "summary" ? this.renderSummary() : this.renderList() : this.renderAlert(this.localize("alert.no_server_title"), this.localize("alert.no_server_detail"), !1) : c;
   }
   renderAlert(e, t, s, i = !1) {
     const n = h`
@@ -1238,7 +1260,7 @@ const W = {
         </div>
         ${s ? h`<button class="retry" ?disabled=${this.isRetrying} @click=${this.retry}>
               ${this.localize("alert.retry")}
-            </button>` : d}
+            </button>` : c}
       </div>
     `;
     return i ? n : h`<ha-card>${n}</ha-card>`;
@@ -1248,27 +1270,29 @@ const W = {
     return `${e.last_update ? this.localize("alert.last_update", { time: Qe(e.last_update, this.language) }) : this.localize("alert.never_updated")} · ${e.host}`;
   }
   renderList() {
-    const e = this.payload, t = e?.available === !0, s = V.find((l) => l.id === (this.activeFilter ?? this.config.filter)) ?? V[0], i = this.sortTorrents(
-      (e?.torrents ?? []).filter((l) => s.kinds.includes(l.kind))
-    ), n = i.slice(0, Math.max(1, Number(this.config.max_items) || W.max_items)), o = Math.max(this.filterCount(s), i.length);
+    const e = this.payload, t = e?.available === !0, s = V.find((a) => a.id === (this.activeFilter ?? this.config.filter)) ?? V[0], i = this.sortTorrents(
+      (e?.torrents ?? []).filter((a) => s.kinds.includes(a.kind))
+    ), n = this.config.scrollable === !0, o = n ? i : i.slice(0, this.visibleRows), l = Math.max(this.filterCount(s), i.length);
     return h`
       <ha-card>
         <div class="header">
           <div class="title">${this.cardTitle}</div>
-          ${this.config.show_speeds ? this.renderSpeeds() : d}
+          ${this.config.show_speeds ? this.renderSpeeds() : c}
         </div>
         ${e ? t ? h`
-                ${this.config.show_filters ? this.renderChips(s.id) : d}
-                ${n.length === 0 ? this.renderEmpty(s.id) : this.config.layout === "compact" ? this.renderCompactRows(n) : this.renderFullRows(n)}
-                ${n.length > 0 && o > n.length ? h`<div class="footer secondary numeric">
-                      ${this.localize("card.showing", { shown: n.length, total: o })}
-                    </div>` : d}
+                ${this.config.show_filters ? this.renderChips(s.id) : c}
+                ${o.length === 0 ? this.renderEmpty(s.id) : h`<div class="rows ${n ? "is-scrollable" : ""}">
+                      ${this.config.layout === "compact" ? this.renderCompactRows(o) : this.renderFullRows(o)}
+                    </div>`}
+                ${o.length > 0 && (l > o.length || n && o.length > this.visibleRows) ? h`<div class="footer secondary numeric">
+                      ${l > o.length ? this.localize("card.showing", { shown: o.length, total: l }) : this.localize("card.count", { count: l })}
+                    </div>` : c}
               ` : this.renderAlert(this.localize("alert.unavailable_title"), this.unavailableDetail(), !0, !0) : h`<div class="empty secondary"><div class="empty-detail">${this.localize("card.connecting")}</div></div>`}
       </ha-card>
     `;
   }
   renderSpeeds() {
-    const e = this.payload?.available === !0, t = e ? y(this.payload?.download_rate ?? 0, this.language) : "—", s = e ? y(this.payload?.upload_rate ?? 0, this.language) : "—";
+    const e = this.payload?.available === !0, t = e ? _(this.payload?.download_rate ?? 0, this.language) : "—", s = e ? _(this.payload?.upload_rate ?? 0, this.language) : "—";
     return h`
       <div class="speeds numeric">
         <span><span class="speed-down">${v(g.down, 12, 2.4)}</span>${t}</span>
@@ -1284,7 +1308,7 @@ const W = {
             <button
               class="chip"
               aria-pressed=${t.id === e ? "true" : "false"}
-              @click=${() => this.activeFilter = t.id}
+              @click=${() => this.pickFilter(t.id)}
             >
               ${this.localize(`filter.${t.id}`)} <span class="count numeric">${this.filterCount(t)}</span>
             </button>
@@ -1292,6 +1316,9 @@ const W = {
     )}
       </div>
     `;
+  }
+  pickFilter(e) {
+    this.activeFilter = e, this.renderRoot.querySelector(".rows")?.scrollTo({ top: 0 });
   }
   renderEmpty(e) {
     return h`
@@ -1309,12 +1336,12 @@ const W = {
       const s = t.kind === "paused", i = this.pendingIds.has(t.id), n = t.kind === "seeding" || t.kind === "error" ? 100 : Math.round(t.progress);
       return h`
             <div class="row ${t.kind === "error" ? "is-error" : ""}">
-              <div class="row-disc" style="stroke:${K[t.kind]}">${v(_e[t.kind], 16)}</div>
+              <div class="row-disc" style="stroke:${K[t.kind]}">${v(ye[t.kind], 16)}</div>
               <div class="row-body">
                 <div class="row-name" title=${t.name}>${t.name}</div>
                 ${this.config.show_progress ? h`<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${n}>
                       <div class="progress-fill" style="width:${n}%; background:${K[t.kind]}"></div>
-                    </div>` : d}
+                    </div>` : c}
                 <div class="row-detail secondary numeric">${this.torrentDetail(t)}</div>
               </div>
               <button
@@ -1337,7 +1364,7 @@ const W = {
         ${e.map(
       (t) => h`
             <div class="compact-row ${t.kind === "error" ? "is-error" : ""}" style="stroke:${K[t.kind]}">
-              ${v(_e[t.kind], 16)}
+              ${v(ye[t.kind], 16)}
               <div class="compact-name" title=${t.name}>${t.name}</div>
               <div class="compact-meta secondary numeric">${this.torrentMeta(t)}</div>
             </div>
@@ -1347,7 +1374,7 @@ const W = {
     `;
   }
   renderSummary() {
-    const e = this.payload, t = e?.available === !0, s = e?.counts, i = e ? t ? `↓ ${y(e.download_rate ?? 0, this.language)} · ↑ ${y(e.upload_rate ?? 0, this.language)}` : this.localize("alert.unavailable") : this.localize("card.connecting"), n = [
+    const e = this.payload, t = e?.available === !0, s = e?.counts, i = e ? t ? `↓ ${_(e.download_rate ?? 0, this.language)} · ↑ ${_(e.upload_rate ?? 0, this.language)}` : this.localize("alert.unavailable") : this.localize("card.connecting"), n = [
       { label: this.localize("summary.downloading"), value: s?.downloading ?? 0, tint: "var(--accent-color)" },
       { label: this.localize("summary.seeding"), value: s?.seeding ?? 0, tint: "var(--success-color)" },
       {
@@ -1378,7 +1405,7 @@ const W = {
                     </div>
                   `
     )}
-              </div>` : d}
+              </div>` : c}
         </div>
       </ha-card>
     `;
