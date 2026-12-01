@@ -5,9 +5,9 @@ export type Placeholders = Record<string, string | number>;
 export type Localize = (key: string, placeholders?: Placeholders) => string;
 
 const TRANSLATIONS: Record<string, TranslationTree> = Object.fromEntries(
-  Object.entries(
-    import.meta.glob<TranslationTree>('./translations/*.json', { eager: true, import: 'default' }),
-  ).map(([path, tree]) => [path.slice('./translations/'.length, -'.json'.length), tree]),
+  Object.entries(import.meta.glob<TranslationTree>('./translations/*.json', { eager: true, import: 'default' })).map(
+    ([path, tree]) => [path.slice('./translations/'.length, -'.json'.length), tree],
+  ),
 );
 
 // Browser and Home Assistant codes that name a language we ship under another code.

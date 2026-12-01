@@ -3,8 +3,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import aiohttp
-import voluptuous as vol
-
 from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.const import (
@@ -19,6 +17,7 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.typing import ConfigType
+import voluptuous as vol
 
 from .api import DelugeClient
 from .const import (

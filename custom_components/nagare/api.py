@@ -141,9 +141,9 @@ class DelugeClient:
             raise DelugeNoDaemonError("The Web UI lost its daemon connection")
         stats: dict[str, Any] = ui.get("stats") or {}
         try:
-            totals = await self.call(
-                "core.get_session_status", ["total_download", "total_upload"]
-            ) or {}
+            totals = (
+                await self.call("core.get_session_status", ["total_download", "total_upload"]) or {}
+            )
         except DelugeAuthError:
             raise
         except DelugeError:
@@ -164,4 +164,3 @@ class DelugeClient:
     async def resume_torrents(self, torrent_ids: list[str]) -> None:
         if torrent_ids:
             await self.call("core.resume_torrents", torrent_ids)
-

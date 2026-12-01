@@ -28,7 +28,9 @@ class NagareButton(NagareEntity, ButtonEntity):
     async def async_press(self) -> None:
         if self.entity_description.key == PAUSE_ALL.key:
             await self.coordinator.async_pause(
-                self.coordinator.torrent_ids({"downloading", "seeding", "queued", "checking", "error"})
+                self.coordinator.torrent_ids(
+                    {"downloading", "seeding", "queued", "checking", "error"}
+                )
             )
         else:
             await self.coordinator.async_resume(self.coordinator.torrent_ids({"paused"}))

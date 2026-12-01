@@ -45,7 +45,9 @@ export const cardStyles = css`
     align-items: center;
     justify-content: center;
     stroke: var(--secondary-text-color);
-    transition: background var(--nagare-transition), opacity var(--nagare-transition);
+    transition:
+      background var(--nagare-transition),
+      opacity var(--nagare-transition);
   }
 
   .icon-button:hover {

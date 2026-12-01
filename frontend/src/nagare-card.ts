@@ -341,8 +341,7 @@ export class NagareCard extends LitElement {
     return isInsideCard ? alert : html`<ha-card>${alert}</ha-card>`;
   }
 
-  private unavailableDetail(): string {
-    const payload = this.payload!;
+  private unavailableDetail(payload: NagarePayload): string {
     const lastUpdate = payload.last_update
       ? this.localize('alert.last_update', { time: formatTime(payload.last_update, this.language) })
       : this.localize('alert.never_updated');
@@ -352,7 +351,8 @@ export class NagareCard extends LitElement {
   private renderList(): TemplateResult {
     const payload = this.payload;
     const isAvailable = payload?.available === true;
-    const activeFilter = FILTERS.find((filter) => filter.id === (this.activeFilter ?? this.config.filter)) ?? FILTERS[0];
+    const activeFilter =
+      FILTERS.find((filter) => filter.id === (this.activeFilter ?? this.config.filter)) ?? FILTERS[0];
     const matching = this.sortTorrents(
       (payload?.torrents ?? []).filter((torrent) => activeFilter.kinds.includes(torrent.kind)),
     );
@@ -366,7 +366,7 @@ export class NagareCard extends LitElement {
         ${!payload
           ? html`<div class="empty secondary"><div class="empty-detail">${this.localize('card.connecting')}</div></div>`
           : !isAvailable
-            ? this.renderAlert(this.localize('alert.unavailable_title'), this.unavailableDetail(), true, true)
+            ? this.renderAlert(this.localize('alert.unavailable_title'), this.unavailableDetail(payload), true, true)
             : html`
                 ${this.config.show_filters ? this.renderChips(activeFilter.id) : nothing}
                 ${shown.length === 0
@@ -444,7 +444,13 @@ export class NagareCard extends LitElement {
               <div class="row-body">
                 <div class="row-name" title=${torrent.name}>${torrent.name}</div>
                 ${this.config.show_progress
-                  ? html`<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${fill}>
+                  ? html`<div
+                      class="progress"
+                      role="progressbar"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow=${fill}
+                    >
                       <div class="progress-fill" style="width:${fill}%; background:${TINTS[torrent.kind]}"></div>
                     </div>`
                   : nothing}
@@ -470,7 +476,10 @@ export class NagareCard extends LitElement {
       <div class="compact-list">
         ${torrents.map(
           (torrent) => html`
-            <div class="compact-row ${torrent.kind === 'error' ? 'is-error' : ''}" style="stroke:${TINTS[torrent.kind]}">
+            <div
+              class="compact-row ${torrent.kind === 'error' ? 'is-error' : ''}"
+              style="stroke:${TINTS[torrent.kind]}"
+            >
               ${icon(KIND_ICONS[torrent.kind], 16)}
               <div class="compact-name" title=${torrent.name}>${torrent.name}</div>
               <div class="compact-meta secondary numeric">${this.torrentMeta(torrent)}</div>

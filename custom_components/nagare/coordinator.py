@@ -44,9 +44,7 @@ def torrent_kind(torrent: dict[str, Any]) -> str:
 class NagareCoordinator(DataUpdateCoordinator[DelugeSnapshot]):
     config_entry: NagareConfigEntry
 
-    def __init__(
-        self, hass: HomeAssistant, entry: NagareConfigEntry, client: DelugeClient
-    ) -> None:
+    def __init__(self, hass: HomeAssistant, entry: NagareConfigEntry, client: DelugeClient) -> None:
         super().__init__(
             hass,
             _LOGGER,
@@ -157,8 +155,10 @@ class NagareCoordinator(DataUpdateCoordinator[DelugeSnapshot]):
             }
             for torrent_id, torrent in snapshot.torrents.items()
         ]
-        torrents.sort(key=lambda torrent: (ATTENTION_ORDER.index(torrent["kind"]), torrent["name"].lower()))
-        counts = {kind: 0 for kind in ATTENTION_ORDER}
+        torrents.sort(
+            key=lambda torrent: (ATTENTION_ORDER.index(torrent["kind"]), torrent["name"].lower())
+        )
+        counts = dict.fromkeys(ATTENTION_ORDER, 0)
         for torrent in torrents:
             counts[torrent["kind"]] += 1
         return base | {

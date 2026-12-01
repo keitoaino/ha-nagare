@@ -579,9 +579,9 @@ const Ye = { default_title: "Torrents", description: "Torrents, speeds and contr
   eta: rt,
   editor: nt
 }, Z = Object.fromEntries(
-  Object.entries(
-    /* @__PURE__ */ Object.assign({ "./translations/en.json": ot })
-  ).map(([r, e]) => [r.slice(15, -5), e])
+  Object.entries(/* @__PURE__ */ Object.assign({ "./translations/en.json": ot })).map(
+    ([r, e]) => [r.slice(15, -5), e]
+  )
 ), fe = {
   zh: "zh-Hans",
   "zh-CN": "zh-Hans",
@@ -659,7 +659,9 @@ const lt = be`
     align-items: center;
     justify-content: center;
     stroke: var(--secondary-text-color);
-    transition: background var(--nagare-transition), opacity var(--nagare-transition);
+    transition:
+      background var(--nagare-transition),
+      opacity var(--nagare-transition);
   }
 
   .icon-button:hover {
@@ -1281,8 +1283,7 @@ const W = {
     `;
     return i ? n : h`<ha-card>${n}</ha-card>`;
   }
-  unavailableDetail() {
-    const e = this.payload;
+  unavailableDetail(e) {
     return `${e.last_update ? this.localize("alert.last_update", { time: Qe(e.last_update, this.language) }) : this.localize("alert.never_updated")} · ${e.host}`;
   }
   renderList() {
@@ -1303,7 +1304,7 @@ const W = {
                   </span>
                   ${this.config.show_speeds ? this.renderSpeeds() : c}
                 </div>
-              ` : this.renderAlert(this.localize("alert.unavailable_title"), this.unavailableDetail(), !0, !0) : h`<div class="empty secondary"><div class="empty-detail">${this.localize("card.connecting")}</div></div>`}
+              ` : this.renderAlert(this.localize("alert.unavailable_title"), this.unavailableDetail(e), !0, !0) : h`<div class="empty secondary"><div class="empty-detail">${this.localize("card.connecting")}</div></div>`}
       </ha-card>
     `;
   }
@@ -1355,7 +1356,13 @@ const W = {
               <div class="row-disc" style="stroke:${K[t.kind]}">${v(_e[t.kind], 16)}</div>
               <div class="row-body">
                 <div class="row-name" title=${t.name}>${t.name}</div>
-                ${this.config.show_progress ? h`<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${n}>
+                ${this.config.show_progress ? h`<div
+                      class="progress"
+                      role="progressbar"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow=${n}
+                    >
                       <div class="progress-fill" style="width:${n}%; background:${K[t.kind]}"></div>
                     </div>` : c}
                 <div class="row-detail secondary numeric">${this.torrentDetail(t)}</div>
@@ -1379,7 +1386,10 @@ const W = {
       <div class="compact-list">
         ${e.map(
       (t) => h`
-            <div class="compact-row ${t.kind === "error" ? "is-error" : ""}" style="stroke:${K[t.kind]}">
+            <div
+              class="compact-row ${t.kind === "error" ? "is-error" : ""}"
+              style="stroke:${K[t.kind]}"
+            >
               ${v(_e[t.kind], 16)}
               <div class="compact-name" title=${t.name}>${t.name}</div>
               <div class="compact-meta secondary numeric">${this.torrentMeta(t)}</div>

@@ -2,11 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
-import voluptuous as vol
-
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ServiceValidationError
+import voluptuous as vol
 
 from .const import ATTR_DEVICE_ID, DOMAIN
 from .helpers import coordinator_for_device
@@ -30,7 +29,9 @@ def websocket_subscribe(
     try:
         coordinator = coordinator_for_device(hass, message[ATTR_DEVICE_ID])
     except ServiceValidationError:
-        connection.send_error(message["id"], "device_not_found", "No loaded Nagare server for this device")
+        connection.send_error(
+            message["id"], "device_not_found", "No loaded Nagare server for this device"
+        )
         return
 
     @callback
@@ -56,7 +57,9 @@ async def websocket_refresh(
     try:
         coordinator = coordinator_for_device(hass, message[ATTR_DEVICE_ID])
     except ServiceValidationError:
-        connection.send_error(message["id"], "device_not_found", "No loaded Nagare server for this device")
+        connection.send_error(
+            message["id"], "device_not_found", "No loaded Nagare server for this device"
+        )
         return
     await coordinator.async_refresh()
     connection.send_result(message["id"], {"available": coordinator.last_update_success})

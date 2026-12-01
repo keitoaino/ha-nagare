@@ -88,9 +88,21 @@ npm install
 npm run build
 ```
 
+Linting uses [Ruff](https://docs.astral.sh/ruff/) for the integration (settings in `pyproject.toml`) and ESLint with the TypeScript and Lit plugins for the card:
+
+```sh
+uvx ruff check custom_components
+uvx ruff format custom_components
+cd frontend
+npm run lint
+npm run format
+```
+
+The card is formatted with Prettier (settings in `frontend/.prettierrc.json`).
+
 ## Releases
 
-Every push to `main` runs HACS and hassfest validation and checks that the committed card bundle matches its source. When `version` in `manifest.json` (and `VERSION` in `const.py`) changes to a version that has no tag yet, the workflow tags it and publishes a GitHub release, and HACS offers that release as an update.
+Every push to `main` runs HACS and hassfest validation and both linters, and checks that the committed card bundle matches its source. When `version` in `manifest.json` (and `VERSION` in `const.py`) changes to a version that has no tag yet, the workflow tags it and publishes a GitHub release, and HACS offers that release as an update.
 
 ## License
 
