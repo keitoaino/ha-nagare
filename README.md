@@ -52,7 +52,7 @@ show_progress: true
 
 All options are also in the visual editor. The card only uses Home Assistant's theme variables, so it follows whatever theme you use.
 
-The card and the integration are translated into English and German and follow the language set in your Home Assistant profile. To add a language, copy `frontend/src/translations/en.json` and `custom_components/nagare/translations/en.json`, translate both, and register the card file in `frontend/src/localize.ts`.
+The card and the integration are in English. To add a language, copy `frontend/src/translations/en.json` and `custom_components/nagare/translations/en.json` to the new language code (for example `de.json`) and translate both; the card picks up new files on its own and follows the language set in your Home Assistant profile.
 
 ## Development
 

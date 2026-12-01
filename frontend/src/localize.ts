@@ -1,11 +1,26 @@
-import de from './translations/de.json';
-import en from './translations/en.json';
+/// <reference types="vite/client" />
 
 type TranslationTree = { [key: string]: string | TranslationTree };
 export type Placeholders = Record<string, string | number>;
 export type Localize = (key: string, placeholders?: Placeholders) => string;
 
-const TRANSLATIONS: Record<string, TranslationTree> = { en, de };
+const TRANSLATIONS: Record<string, TranslationTree> = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<TranslationTree>('./translations/*.json', { eager: true, import: 'default' }),
+  ).map(([path, tree]) => [path.slice('./translations/'.length, -'.json'.length), tree]),
+);
+
+// Browser and Home Assistant codes that name a language we ship under another code.
+const ALIASES: Record<string, string> = {
+  zh: 'zh-Hans',
+  'zh-CN': 'zh-Hans',
+  'zh-SG': 'zh-Hans',
+  'zh-TW': 'zh-Hant',
+  'zh-HK': 'zh-Hant',
+  'zh-MO': 'zh-Hant',
+  no: 'nb',
+  nn: 'nb',
+};
 
 function lookup(tree: TranslationTree | undefined, key: string): string | undefined {
   let node: string | TranslationTree | undefined = tree;
@@ -18,14 +33,14 @@ function lookup(tree: TranslationTree | undefined, key: string): string | undefi
   return typeof node === 'string' ? node : undefined;
 }
 
-// Home Assistant language codes can carry a region ("de-CH", "pt-BR"); fall back to
-// the base language, then English.
+// Exact code first ("pt-BR"), then an alias, then the base language ("de-CH" → "de"), then English.
 export function resolveLanguage(language: string | undefined): string {
-  if (language && TRANSLATIONS[language]) {
-    return language;
+  if (!language) {
+    return 'en';
   }
-  const base = language?.split('-')[0];
-  return base && TRANSLATIONS[base] ? base : 'en';
+  const base = language.split('-')[0];
+  const candidates = [language, ALIASES[language], base, ALIASES[base]];
+  return candidates.find((code) => code && TRANSLATIONS[code]) ?? 'en';
 }
 
 export function createLocalize(language: string | undefined): Localize {
