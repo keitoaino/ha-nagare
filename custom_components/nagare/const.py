@@ -1,7 +1,7 @@
 from typing import Final
 
 DOMAIN: Final = "nagare"
-VERSION: Final = "0.1.4"
+VERSION: Final = "0.1.5"
 
 DEFAULT_PORT: Final = 8112
 DEFAULT_SCAN_INTERVAL: Final = 30
