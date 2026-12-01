@@ -84,6 +84,11 @@ class NagareCoordinator(DataUpdateCoordinator[DelugeSnapshot]):
         self.last_success_time = dt_util.utcnow()
         return snapshot
 
+    def all_time_total(self, key: str) -> int | None:
+        if not self.data:
+            return None
+        return sum(int(torrent.get(key) or 0) for torrent in self.data.torrents.values())
+
     def count(self, kind: str) -> int:
         if not self.data:
             return 0

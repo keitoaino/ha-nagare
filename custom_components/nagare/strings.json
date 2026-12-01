@@ -87,10 +87,16 @@
         "unit_of_measurement": "torrents"
       },
       "total_downloaded": {
-        "name": "Total downloaded"
+        "name": "Downloaded this session"
       },
       "total_uploaded": {
-        "name": "Total uploaded"
+        "name": "Uploaded this session"
+      },
+      "all_time_downloaded": {
+        "name": "All-time downloaded"
+      },
+      "all_time_uploaded": {
+        "name": "All-time uploaded"
       },
       "free_space": {
         "name": "Free space"

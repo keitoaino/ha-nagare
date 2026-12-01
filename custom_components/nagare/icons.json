@@ -33,6 +33,12 @@
       "total_uploaded": {
         "default": "mdi:sigma"
       },
+      "all_time_downloaded": {
+        "default": "mdi:download-multiple"
+      },
+      "all_time_uploaded": {
+        "default": "mdi:upload-multiple"
+      },
       "free_space": {
         "default": "mdi:harddisk"
       }

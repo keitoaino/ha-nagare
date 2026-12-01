@@ -18,6 +18,7 @@ TORRENT_KEYS: list[str] = [
     "num_seeds",
     "ratio",
     "total_uploaded",
+    "all_time_download",
     "queue",
     "message",
     "time_added",

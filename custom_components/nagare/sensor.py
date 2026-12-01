@@ -79,6 +79,28 @@ SENSORS: tuple[NagareSensorDescription, ...] = (
         suggested_display_precision=2,
         value=lambda coordinator: coordinator.data.total_uploaded,
     ),
+    # Sums of what each torrent still in Deluge has transferred since it was added.
+    # They survive daemon restarts but drop when a torrent is removed, hence TOTAL.
+    NagareSensorDescription(
+        key="all_time_downloaded",
+        translation_key="all_time_downloaded",
+        device_class=SensorDeviceClass.DATA_SIZE,
+        state_class=SensorStateClass.TOTAL,
+        native_unit_of_measurement=UnitOfInformation.BYTES,
+        suggested_unit_of_measurement=UnitOfInformation.TERABYTES,
+        suggested_display_precision=2,
+        value=lambda coordinator: coordinator.all_time_total("all_time_download"),
+    ),
+    NagareSensorDescription(
+        key="all_time_uploaded",
+        translation_key="all_time_uploaded",
+        device_class=SensorDeviceClass.DATA_SIZE,
+        state_class=SensorStateClass.TOTAL,
+        native_unit_of_measurement=UnitOfInformation.BYTES,
+        suggested_unit_of_measurement=UnitOfInformation.TERABYTES,
+        suggested_display_precision=2,
+        value=lambda coordinator: coordinator.all_time_total("total_uploaded"),
+    ),
     NagareSensorDescription(
         key="free_space",
         translation_key="free_space",
