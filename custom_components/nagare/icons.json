@@ -1,0 +1,49 @@
+{
+  "entity": {
+    "button": {
+      "pause_all": {
+        "default": "mdi:pause"
+      },
+      "resume_all": {
+        "default": "mdi:play"
+      }
+    },
+    "sensor": {
+      "download_speed": {
+        "default": "mdi:download"
+      },
+      "upload_speed": {
+        "default": "mdi:upload"
+      },
+      "downloading_torrents": {
+        "default": "mdi:download"
+      },
+      "seeding_torrents": {
+        "default": "mdi:upload"
+      },
+      "paused_torrents": {
+        "default": "mdi:pause"
+      },
+      "errored_torrents": {
+        "default": "mdi:alert"
+      },
+      "total_downloaded": {
+        "default": "mdi:sigma"
+      },
+      "total_uploaded": {
+        "default": "mdi:sigma"
+      },
+      "free_space": {
+        "default": "mdi:harddisk"
+      }
+    }
+  },
+  "services": {
+    "pause": {
+      "service": "mdi:pause"
+    },
+    "resume": {
+      "service": "mdi:play"
+    }
+  }
+}

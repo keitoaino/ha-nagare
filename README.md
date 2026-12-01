@@ -1,0 +1,73 @@
+# Nagare
+
+Nagare (流れ, "flow") connects Home Assistant to a [Deluge](https://deluge-torrent.org) server through its Web UI and adds a dashboard card for your torrents.
+
+## Install
+
+1. In HACS, open the menu › Custom repositories and add `https://github.com/keitoaino/ha-nagare` as an **Integration**.
+2. Install **Nagare** and restart Home Assistant.
+3. Settings › Devices & services › Add integration › **Nagare**, then enter the Web UI's host, port (8112 by default) and password.
+
+The card is part of the integration: Home Assistant loads it on its own, with no dashboard resource to add.
+
+## What you get
+
+One device per server, with:
+
+| Entity | Type |
+| --- | --- |
+| Pause all, Resume all | Button |
+| Download speed, Upload speed | Sensor |
+| Downloading, Seeding, Paused, Errored torrents | Sensor |
+| Total downloaded, Total uploaded (since the daemon started) | Sensor |
+| Connection, Free space | Diagnostic |
+
+### Options
+
+| Option | Default |
+| --- | --- |
+| Update interval (seconds) | 30 |
+| Torrents available to the card, errors first | 200 |
+
+### Services
+
+`nagare.pause` and `nagare.resume` take a `device_id` and a list of `torrent_ids` (info hashes).
+
+The integration's icon ships in `custom_components/nagare/brand`, which Home Assistant shows for custom integrations on its own.
+
+## Card
+
+```yaml
+type: custom:nagare-card
+device_id: 0123456789abcdef0123456789abcdef
+title: Torrents
+layout: full # full, compact or summary
+filter: all # all, downloading, seeding, paused or error
+sort: attention # attention, name, progress or added
+max_items: 8
+show_speeds: true
+show_filters: true
+show_progress: true
+```
+
+All options are also in the visual editor. The card only uses Home Assistant's theme variables, so it follows whatever theme you use.
+
+The card and the integration are translated into English and German and follow the language set in your Home Assistant profile. To add a language, copy `frontend/src/translations/en.json` and `custom_components/nagare/translations/en.json`, translate both, and register the card file in `frontend/src/localize.ts`.
+
+## Development
+
+The card's source is in `frontend/` (Lit, TypeScript, Vite). It builds into `custom_components/nagare/frontend/nagare-card.js`, which is committed because HACS installs straight from the repository.
+
+```sh
+cd frontend
+npm install
+npm run build
+```
+
+## Releases
+
+Every push to `main` runs HACS and hassfest validation and checks that the committed card bundle matches its source. When `version` in `manifest.json` (and `VERSION` in `const.py`) changes to a version that has no tag yet, the workflow tags it and publishes a GitHub release, and HACS offers that release as an update.
+
+## License
+
+MIT

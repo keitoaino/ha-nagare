@@ -1,0 +1,77 @@
+{
+  "card": {
+    "default_title": "Torrents",
+    "description": "Torrents, Geschwindigkeiten und Steuerung für einen Deluge-Server.",
+    "connecting": "Verbindung wird hergestellt…",
+    "filter_group": "Torrents filtern",
+    "showing": "{shown} von {total} angezeigt"
+  },
+  "filter": {
+    "all": "Alle",
+    "downloading": "Herunterladen",
+    "seeding": "Verteilen",
+    "paused": "Pausiert",
+    "error": "Fehler"
+  },
+  "alert": {
+    "no_server_title": "Kein Server ausgewählt",
+    "no_server_detail": "Wählen Sie in den Karteneinstellungen einen Deluge-Server aus.",
+    "not_found_title": "Server nicht gefunden",
+    "not_found_detail": "Dieses Gerät ist kein geladener Nagare-Server. Wählen Sie in den Karteneinstellungen ein anderes aus.",
+    "unavailable_title": "Server nicht erreichbar",
+    "unavailable": "Nicht erreichbar",
+    "last_update": "Zuletzt aktualisiert {time}",
+    "never_updated": "Noch nie aktualisiert",
+    "retry": "Erneut versuchen"
+  },
+  "empty": {
+    "title": "Keine Torrents",
+    "all": "Fügen Sie in Deluge einen Torrent hinzu, damit er hier erscheint.",
+    "filtered": "Nichts entspricht diesem Filter."
+  },
+  "row": {
+    "pause": "{name} pausieren",
+    "resume": "{name} fortsetzen",
+    "done_of_size": "{done} von {size}",
+    "time_left": "noch {eta}",
+    "seeds": "{count} Seeds",
+    "ratio": "Verhältnis {ratio}",
+    "uploaded": "{size} hochgeladen",
+    "queue_position": "Warteschlange #{position}",
+    "queued": "In Warteschlange",
+    "checking": "Wird geprüft",
+    "paused": "Pausiert",
+    "error": "Fehler"
+  },
+  "summary": {
+    "downloading": "Herunterladen",
+    "seeding": "Verteilen",
+    "waiting": "Wartend",
+    "errors": "Fehler"
+  },
+  "eta": {
+    "under_minute": "<1 Min.",
+    "minutes": "{minutes} Min.",
+    "hours": "{hours} Std.",
+    "hours_minutes": "{hours} Std. {minutes} Min.",
+    "days": "{days} T."
+  },
+  "editor": {
+    "device_id": "Gerät",
+    "title": "Titel (optional)",
+    "layout": "Layout",
+    "layout_full": "Vollständige Liste",
+    "layout_compact": "Kompakte Liste",
+    "layout_summary": "Übersichtskachel",
+    "filter": "Standardfilter",
+    "sort": "Sortieren nach",
+    "sort_attention": "Wichtiges zuerst",
+    "sort_name": "Name",
+    "sort_progress": "Fortschritt",
+    "sort_added": "Zuletzt hinzugefügt",
+    "max_items": "Maximale Anzahl",
+    "show_speeds": "Geschwindigkeiten in der Kopfzeile anzeigen",
+    "show_filters": "Filter-Chips anzeigen",
+    "show_progress": "Fortschrittsbalken anzeigen"
+  }
+}

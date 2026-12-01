@@ -1,0 +1,141 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Connect Home Assistant to the Web UI of your torrent client.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "password": "Password",
+          "ssl": "Use SSL",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "host": "The address of the machine running the Deluge Web UI.",
+          "password": "The Web UI password, not a daemon account."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to Deluge again",
+        "description": "The Web UI at {host} no longer accepts the saved password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect. Check the host and port, and that the Web UI is running.",
+      "invalid_auth": "Invalid password",
+      "no_daemon": "The Web UI is running, but no Deluge daemon is online for it to connect to."
+    },
+    "abort": {
+      "already_configured": "This server is already set up.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options for Deluge ({host})",
+        "description": "These settings apply to this server only.",
+        "data": {
+          "scan_interval": "Update interval (seconds)",
+          "max_torrents": "Torrents available to the card"
+        },
+        "data_description": {
+          "scan_interval": "How often Home Assistant asks the server for new data. Minimum 5.",
+          "max_torrents": "The card loads at most this many, errors first."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Connection"
+      }
+    },
+    "button": {
+      "pause_all": {
+        "name": "Pause all"
+      },
+      "resume_all": {
+        "name": "Resume all"
+      }
+    },
+    "sensor": {
+      "download_speed": {
+        "name": "Download speed"
+      },
+      "upload_speed": {
+        "name": "Upload speed"
+      },
+      "downloading_torrents": {
+        "name": "Downloading torrents",
+        "unit_of_measurement": "torrents"
+      },
+      "seeding_torrents": {
+        "name": "Seeding torrents",
+        "unit_of_measurement": "torrents"
+      },
+      "paused_torrents": {
+        "name": "Paused torrents",
+        "unit_of_measurement": "torrents"
+      },
+      "errored_torrents": {
+        "name": "Errored torrents",
+        "unit_of_measurement": "torrents"
+      },
+      "total_downloaded": {
+        "name": "Total downloaded"
+      },
+      "total_uploaded": {
+        "name": "Total uploaded"
+      },
+      "free_space": {
+        "name": "Free space"
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "No loaded Nagare server belongs to device {device_id}."
+    },
+    "invalid_auth": {
+      "message": "Deluge rejected the saved password. Sign in again from the integration page."
+    },
+    "request_failed": {
+      "message": "Deluge could not carry out the request: {error}"
+    }
+  },
+  "services": {
+    "pause": {
+      "name": "Pause torrents",
+      "description": "Pauses the given torrents.",
+      "fields": {
+        "device_id": {
+          "name": "Server",
+          "description": "The Deluge server the torrents are on."
+        },
+        "torrent_ids": {
+          "name": "Torrent IDs",
+          "description": "Info hashes of the torrents."
+        }
+      }
+    },
+    "resume": {
+      "name": "Resume torrents",
+      "description": "Resumes the given torrents.",
+      "fields": {
+        "device_id": {
+          "name": "Server",
+          "description": "The Deluge server the torrents are on."
+        },
+        "torrent_ids": {
+          "name": "Torrent IDs",
+          "description": "Info hashes of the torrents."
+        }
+      }
+    }
+  }
+}
