@@ -100,9 +100,19 @@ npm run format
 
 The card is formatted with Prettier (settings in `frontend/.prettierrc.json`).
 
+Tests use pytest with [pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component) for the integration and Vitest for the card:
+
+```sh
+python3.14 -m venv .venv
+.venv/bin/pip install -r requirements_test.txt
+.venv/bin/pytest
+cd frontend
+npm test
+```
+
 ## Releases
 
-Every push to `main` runs HACS and hassfest validation and both linters, and checks that the committed card bundle matches its source. When `version` in `manifest.json` (and `VERSION` in `const.py`) changes to a version that has no tag yet, the workflow tags it and publishes a GitHub release, and HACS offers that release as an update.
+Every push to `main` runs HACS and hassfest validation, both linters and the tests, and checks that the committed card bundle matches its source. When `version` in `manifest.json` (and `VERSION` in `const.py`) changes to a version that has no tag yet, the workflow tags it and publishes a GitHub release, and HACS offers that release as an update.
 
 ## License
 

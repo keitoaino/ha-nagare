@@ -23,7 +23,15 @@ ignore = [
   "PLR0913", # Home Assistant platform setup functions take a fixed set of arguments.
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLR2004"] # Expected values in assertions read better inline.
+
 [tool.ruff.lint.isort]
 force-sort-within-sections = true
 known-first-party = ["custom_components.nagare"]
 combine-as-imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
