@@ -1,5 +1,8 @@
 # Nagare
 
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
+[![Validate and release](https://github.com/keitoaino/ha-nagare/actions/workflows/release.yml/badge.svg)](https://github.com/keitoaino/ha-nagare/actions/workflows/release.yml)
+
 Nagare (流れ, "flow") connects Home Assistant to a [Deluge](https://deluge-torrent.org) server through its Web UI and adds a dashboard card for your torrents.
 
 ## Install
@@ -8,9 +11,7 @@ Nagare (流れ, "flow") connects Home Assistant to a [Deluge](https://deluge-tor
 
 1. Use the button above, or in HACS open the menu › Custom repositories and add `https://github.com/keitoaino/ha-nagare` as an **Integration**.
 2. Install **Nagare** and restart Home Assistant.
-3. Add the integration with the button below, or go to Settings › Devices & services › Add integration › **Nagare**. Then enter the Web UI's host, port (8112 by default) and password.
-
-[![Open your Home Assistant instance and start setting up Nagare.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nagare)
+3. Go to Settings › Devices & services › Add integration › **Nagare**, then enter the Web UI's host, port (8112 by default) and password.
 
 The card is part of the integration: Home Assistant loads it on its own, with no dashboard resource to add.
 
