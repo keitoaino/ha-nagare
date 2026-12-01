@@ -5,6 +5,10 @@
 
 Nagare (流れ, "flow") connects Home Assistant to a [Deluge](https://deluge-torrent.org) server through its Web UI and adds a dashboard card for your torrents.
 
+<p align="center">
+  <img src="docs/screenshots/full-dark.png" alt="Nagare card in the full layout: filter chips with counts, a list of torrents with progress bars, and the total download and upload speeds" width="560">
+</p>
+
 ## Install
 
 [![Open your Home Assistant instance and open the Nagare repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=keitoaino&repository=ha-nagare&category=integration)
@@ -41,6 +45,16 @@ One device per server, with:
 The integration's icon ships in `custom_components/nagare/brand`, which Home Assistant shows for custom integrations on its own.
 
 ## Card
+
+The card has three layouts and follows your theme, light or dark.
+
+| Compact | Summary |
+| --- | --- |
+| <img src="docs/screenshots/compact.png" alt="Compact layout: one line per torrent with its speed, queue position or ratio" width="400"> | <img src="docs/screenshots/summary.png" alt="Summary layout: total speeds and counts of downloading, seeding, waiting and errored torrents" width="400"> |
+
+<p align="center">
+  <img src="docs/screenshots/full-light.png" alt="Full layout in a light theme" width="560">
+</p>
 
 ```yaml
 type: custom:nagare-card
