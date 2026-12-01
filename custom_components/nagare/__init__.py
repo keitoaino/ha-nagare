@@ -80,13 +80,12 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 async def async_setup_entry(hass: HomeAssistant, entry: NagareConfigEntry) -> bool:
     # Own session without a cookie jar: the client sends Deluge's session cookie
     # itself, and a shared jar would mix cookies of servers on the same host.
+    # Home Assistant detaches it when this config entry unloads.
     session = async_create_clientsession(
         hass,
         verify_ssl=entry.data[CONF_VERIFY_SSL],
-        auto_cleanup=False,
         cookie_jar=aiohttp.DummyCookieJar(),
     )
-    entry.async_on_unload(session.close)
     client = DelugeClient(
         session,
         entry.data[CONF_HOST],
