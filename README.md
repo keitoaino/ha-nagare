@@ -48,13 +48,13 @@ The integration's icon ships in `custom_components/nagare/brand`, which Home Ass
 
 The card has three layouts and follows your theme, light or dark.
 
+| Dark | Light |
+| --- | --- |
+| <img src="docs/screenshots/full-dark.png" alt="Full layout in a dark theme" width="400"> | <img src="docs/screenshots/full-light.png" alt="Full layout in a light theme" width="400"> |
+
 | Compact | Summary |
 | --- | --- |
 | <img src="docs/screenshots/compact.png" alt="Compact layout: one line per torrent with its speed, queue position or ratio" width="400"> | <img src="docs/screenshots/summary.png" alt="Summary layout: total speeds and counts of downloading, seeding, waiting and errored torrents" width="400"> |
-
-<p align="center">
-  <img src="docs/screenshots/full-light.png" alt="Full layout in a light theme" width="560">
-</p>
 
 ```yaml
 type: custom:nagare-card
