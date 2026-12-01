@@ -50,6 +50,7 @@ layout: full # full, compact or summary
 filter: all # all, downloading, seeding, paused or error
 sort: attention # attention, name, progress or added
 max_items: 8
+show_title: true
 show_speeds: true
 show_filters: true
 show_progress: true

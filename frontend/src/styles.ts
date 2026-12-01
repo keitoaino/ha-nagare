@@ -76,6 +76,7 @@ export const cardStyles = css`
   }
 
   .speeds {
+    margin-left: auto;
     display: flex;
     align-items: center;
     gap: 12px;

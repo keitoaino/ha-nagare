@@ -23,6 +23,7 @@ const DEFAULTS = {
   filter: 'all' as FilterId,
   sort: 'attention' as SortId,
   max_items: 8,
+  show_title: true,
   show_speeds: true,
   show_filters: true,
   show_progress: true,
@@ -361,10 +362,12 @@ export class NagareCard extends LitElement {
 
     return html`
       <ha-card>
-        <div class="header">
-          <div class="title">${this.cardTitle}</div>
-          ${this.config.show_speeds ? this.renderSpeeds() : nothing}
-        </div>
+        ${this.config.show_title || this.config.show_speeds
+          ? html`<div class="header">
+              ${this.config.show_title ? html`<div class="title">${this.cardTitle}</div>` : nothing}
+              ${this.config.show_speeds ? this.renderSpeeds() : nothing}
+            </div>`
+          : nothing}
         ${!payload
           ? html`<div class="empty secondary"><div class="empty-detail">${this.localize('card.connecting')}</div></div>`
           : !isAvailable
@@ -508,7 +511,7 @@ export class NagareCard extends LitElement {
           <div class="summary-head">
             <div class="summary-disc">${icon(iconPaths.down, 20)}</div>
             <div>
-              <div class="summary-title">${this.cardTitle}</div>
+              ${this.config.show_title ? html`<div class="summary-title">${this.cardTitle}</div>` : nothing}
               <div class="summary-line secondary numeric">${speedLine}</div>
             </div>
           </div>

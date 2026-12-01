@@ -11,6 +11,7 @@ export interface NagareCardConfig {
   filter?: FilterId;
   sort?: SortId;
   max_items?: number;
+  show_title?: boolean;
   show_speeds?: boolean;
   show_filters?: boolean;
   show_progress?: boolean;

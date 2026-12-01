@@ -71,6 +71,7 @@
     "sort_progress": "Progress",
     "sort_added": "Recently added",
     "max_items": "Maximum items (visible rows when scrollable)",
+    "show_title": "Show title",
     "show_speeds": "Show speeds in the header",
     "show_filters": "Show filter chips",
     "show_progress": "Show progress bars",
