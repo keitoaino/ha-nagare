@@ -4,9 +4,13 @@ Nagare (流れ, "flow") connects Home Assistant to a [Deluge](https://deluge-tor
 
 ## Install
 
-1. In HACS, open the menu › Custom repositories and add `https://github.com/keitoaino/ha-nagare` as an **Integration**.
+[![Open your Home Assistant instance and open the Nagare repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=keitoaino&repository=ha-nagare&category=integration)
+
+1. Use the button above, or in HACS open the menu › Custom repositories and add `https://github.com/keitoaino/ha-nagare` as an **Integration**.
 2. Install **Nagare** and restart Home Assistant.
-3. Settings › Devices & services › Add integration › **Nagare**, then enter the Web UI's host, port (8112 by default) and password.
+3. Add the integration with the button below, or go to Settings › Devices & services › Add integration › **Nagare**. Then enter the Web UI's host, port (8112 by default) and password.
+
+[![Open your Home Assistant instance and start setting up Nagare.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nagare)
 
 The card is part of the integration: Home Assistant loads it on its own, with no dashboard resource to add.
 

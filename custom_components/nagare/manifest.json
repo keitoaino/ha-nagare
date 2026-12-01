@@ -1,6 +1,9 @@
 {
   "domain": "nagare",
   "name": "Nagare",
+  "categories": [
+    "computers_network.nas_servers"
+  ],
   "codeowners": [
     "@keitoaino"
   ],
