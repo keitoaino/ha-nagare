@@ -5,7 +5,8 @@
     "connecting": "Connecting…",
     "filter_group": "Filter torrents",
     "showing": "Showing {shown} of {total}",
-    "count": "{count} torrents"
+    "count": "{count} torrents",
+    "count_one": "1 torrent"
   },
   "filter": {
     "all": "All",
@@ -72,7 +73,7 @@
     "sort_added": "Recently added",
     "max_items": "Maximum items (visible rows when scrollable)",
     "show_title": "Show title",
-    "show_speeds": "Show speeds in the header",
+    "show_speeds": "Show speeds in the footer",
     "show_filters": "Show filter chips",
     "show_progress": "Show progress bars",
     "scrollable": "Scrollable list with all torrents"

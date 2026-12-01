@@ -362,12 +362,7 @@ export class NagareCard extends LitElement {
 
     return html`
       <ha-card>
-        ${this.config.show_title || this.config.show_speeds
-          ? html`<div class="header">
-              ${this.config.show_title ? html`<div class="title">${this.cardTitle}</div>` : nothing}
-              ${this.config.show_speeds ? this.renderSpeeds() : nothing}
-            </div>`
-          : nothing}
+        ${this.config.show_title ? html`<div class="header"><div class="title">${this.cardTitle}</div></div>` : nothing}
         ${!payload
           ? html`<div class="empty secondary"><div class="empty-detail">${this.localize('card.connecting')}</div></div>`
           : !isAvailable
@@ -379,22 +374,22 @@ export class NagareCard extends LitElement {
                   : html`<div class="rows ${isScrollable ? 'is-scrollable' : ''}">
                       ${this.config.layout === 'compact' ? this.renderCompactRows(shown) : this.renderFullRows(shown)}
                     </div>`}
-                ${shown.length > 0 && (total > shown.length || (isScrollable && shown.length > this.visibleRows))
-                  ? html`<div class="footer secondary numeric">
-                      ${total > shown.length
-                        ? this.localize('card.showing', { shown: shown.length, total })
-                        : this.localize('card.count', { count: total })}
-                    </div>`
-                  : nothing}
+                <div class="footer secondary numeric">
+                  <span>
+                    ${total > shown.length
+                      ? this.localize('card.showing', { shown: shown.length, total })
+                      : this.localize(total === 1 ? 'card.count_one' : 'card.count', { count: total })}
+                  </span>
+                  ${this.config.show_speeds ? this.renderSpeeds() : nothing}
+                </div>
               `}
       </ha-card>
     `;
   }
 
   private renderSpeeds(): TemplateResult {
-    const isAvailable = this.payload?.available === true;
-    const down = isAvailable ? formatRate(this.payload?.download_rate ?? 0, this.language) : '—';
-    const up = isAvailable ? formatRate(this.payload?.upload_rate ?? 0, this.language) : '—';
+    const down = formatRate(this.payload?.download_rate ?? 0, this.language);
+    const up = formatRate(this.payload?.upload_rate ?? 0, this.language);
     return html`
       <div class="speeds numeric">
         <span><span class="speed-down">${icon(iconPaths.down, 12, 2.4)}</span>${down}</span>

@@ -45,7 +45,7 @@ const ze = (r) => new ye(typeof r == "string" ? r : r + "", void 0, X), be = (r,
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Me, defineProperty: Pe, getOwnPropertyDescriptor: Re, getOwnPropertyNames: Te, getOwnPropertySymbols: Oe, getPrototypeOf: Ue } = Object, D = globalThis, oe = D.trustedTypes, He = oe ? oe.emptyScript : "", Ne = D.reactiveElementPolyfillSupport, z = (r, e) => r, G = { toAttribute(r, e) {
+const { is: Me, defineProperty: Pe, getOwnPropertyDescriptor: Te, getOwnPropertyNames: Re, getOwnPropertySymbols: Oe, getPrototypeOf: Ue } = Object, D = globalThis, oe = D.trustedTypes, He = oe ? oe.emptyScript : "", Ne = D.reactiveElementPolyfillSupport, z = (r, e) => r, G = { toAttribute(r, e) {
   switch (e) {
     case Boolean:
       r = r ? He : null;
@@ -89,14 +89,14 @@ let x = class extends HTMLElement {
     }
   }
   static getPropertyDescriptor(e, t, s) {
-    const { get: i, set: n } = Re(this.prototype, e) ?? { get() {
+    const { get: i, set: n } = Te(this.prototype, e) ?? { get() {
       return this[t];
     }, set(o) {
       this[t] = o;
     } };
     return { get: i, set(o) {
-      const c = i?.call(this);
-      n?.call(this, o), this.requestUpdate(e, c, s);
+      const l = i?.call(this);
+      n?.call(this, o), this.requestUpdate(e, l, s);
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(e) {
@@ -110,7 +110,7 @@ let x = class extends HTMLElement {
   static finalize() {
     if (this.hasOwnProperty(z("finalized"))) return;
     if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(z("properties"))) {
-      const t = this.properties, s = [...Te(t), ...Oe(t)];
+      const t = this.properties, s = [...Re(t), ...Oe(t)];
       for (const i of s) this.createProperty(i, t[i]);
     }
     const e = this[Symbol.metadata];
@@ -181,8 +181,8 @@ let x = class extends HTMLElement {
     if (i !== void 0 && this._$Em !== i) {
       const n = s.getPropertyOptions(i), o = typeof n.converter == "function" ? { fromAttribute: n.converter } : n.converter?.fromAttribute !== void 0 ? n.converter : G;
       this._$Em = i;
-      const c = o.fromAttribute(t, n.type);
-      this[i] = c ?? this._$Ej?.get(i) ?? c, this._$Em = null;
+      const l = o.fromAttribute(t, n.type);
+      this[i] = l ?? this._$Ej?.get(i) ?? l, this._$Em = null;
     }
   }
   requestUpdate(e, t, s, i = !1, n) {
@@ -218,8 +218,8 @@ let x = class extends HTMLElement {
       }
       const s = this.constructor.elementProperties;
       if (s.size > 0) for (const [i, n] of s) {
-        const { wrapped: o } = n, c = this[i];
-        o !== !0 || this._$AL.has(i) || c === void 0 || this.C(i, void 0, n, c);
+        const { wrapped: o } = n, l = this[i];
+        o !== !0 || this._$AL.has(i) || l === void 0 || this.C(i, void 0, n, l);
       }
     }
     let e = !1;
@@ -264,7 +264,7 @@ x.elementStyles = [], x.shadowRootOptions = { mode: "open" }, x[z("elementProper
  */
 const ee = globalThis, le = (r) => r, H = ee.trustedTypes, ce = H ? H.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, xe = "$lit$", $ = `lit$${Math.random().toFixed(9).slice(2)}$`, Ae = "?" + $, Le = `<${Ae}>`, w = document, M = () => w.createComment(""), P = (r) => r === null || typeof r != "object" && typeof r != "function", te = Array.isArray, Ie = (r) => te(r) || typeof r?.[Symbol.iterator] == "function", q = `[ 	
 \f\r]`, k = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, de = /-->/g, he = />/g, _ = RegExp(`>|${q}(?:([^\\s"'>=/]+)(${q}*=${q}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), ue = /'/g, pe = /"/g, Se = /^(?:script|style|textarea|title)$/i, Ee = (r) => (e, ...t) => ({ _$litType$: r, strings: e, values: t }), h = Ee(1), De = Ee(2), S = Symbol.for("lit-noChange"), l = Symbol.for("lit-nothing"), ge = /* @__PURE__ */ new WeakMap(), b = w.createTreeWalker(w, 129);
+\f\r"'\`<>=]|("|')|))|$)`, "g"), ue = /'/g, pe = /"/g, Se = /^(?:script|style|textarea|title)$/i, Ee = (r) => (e, ...t) => ({ _$litType$: r, strings: e, values: t }), h = Ee(1), De = Ee(2), S = Symbol.for("lit-noChange"), c = Symbol.for("lit-nothing"), ge = /* @__PURE__ */ new WeakMap(), b = w.createTreeWalker(w, 129);
 function ke(r, e) {
   if (!te(r) || !r.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return ce !== void 0 ? ce.createHTML(e) : e;
@@ -272,26 +272,26 @@ function ke(r, e) {
 const je = (r, e) => {
   const t = r.length - 1, s = [];
   let i, n = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", o = k;
-  for (let c = 0; c < t; c++) {
-    const a = r[c];
+  for (let l = 0; l < t; l++) {
+    const a = r[l];
     let u, p, d = -1, m = 0;
     for (; m < a.length && (o.lastIndex = m, p = o.exec(a), p !== null); ) m = o.lastIndex, o === k ? p[1] === "!--" ? o = de : p[1] !== void 0 ? o = he : p[2] !== void 0 ? (Se.test(p[2]) && (i = RegExp("</" + p[2], "g")), o = _) : p[3] !== void 0 && (o = _) : o === _ ? p[0] === ">" ? (o = i ?? k, d = -1) : p[1] === void 0 ? d = -2 : (d = o.lastIndex - p[2].length, u = p[1], o = p[3] === void 0 ? _ : p[3] === '"' ? pe : ue) : o === pe || o === ue ? o = _ : o === de || o === he ? o = k : (o = _, i = void 0);
-    const f = o === _ && r[c + 1].startsWith("/>") ? " " : "";
-    n += o === k ? a + Le : d >= 0 ? (s.push(u), a.slice(0, d) + xe + a.slice(d) + $ + f) : a + $ + (d === -2 ? c : f);
+    const f = o === _ && r[l + 1].startsWith("/>") ? " " : "";
+    n += o === k ? a + Le : d >= 0 ? (s.push(u), a.slice(0, d) + xe + a.slice(d) + $ + f) : a + $ + (d === -2 ? l : f);
   }
   return [ke(r, n + (r[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), s];
 };
-class R {
+class T {
   constructor({ strings: e, _$litType$: t }, s) {
     let i;
     this.parts = [];
     let n = 0, o = 0;
-    const c = e.length - 1, a = this.parts, [u, p] = je(e, t);
-    if (this.el = R.createElement(u, s), b.currentNode = this.el.content, t === 2 || t === 3) {
+    const l = e.length - 1, a = this.parts, [u, p] = je(e, t);
+    if (this.el = T.createElement(u, s), b.currentNode = this.el.content, t === 2 || t === 3) {
       const d = this.el.content.firstChild;
       d.replaceWith(...d.childNodes);
     }
-    for (; (i = b.nextNode()) !== null && a.length < c; ) {
+    for (; (i = b.nextNode()) !== null && a.length < l; ) {
       if (i.nodeType === 1) {
         if (i.hasAttributes()) for (const d of i.getAttributeNames()) if (d.endsWith(xe)) {
           const m = p[o++], f = i.getAttribute(d).split($), O = /([.?@])?(.*)/.exec(m);
@@ -337,11 +337,11 @@ class qe {
   u(e) {
     const { el: { content: t }, parts: s } = this._$AD, i = (e?.creationScope ?? w).importNode(t, !0);
     b.currentNode = i;
-    let n = b.nextNode(), o = 0, c = 0, a = s[0];
+    let n = b.nextNode(), o = 0, l = 0, a = s[0];
     for (; a !== void 0; ) {
       if (o === a.index) {
         let u;
-        a.type === 2 ? u = new T(n, n.nextSibling, this, e) : a.type === 1 ? u = new a.ctor(n, a.name, a.strings, this, e) : a.type === 6 && (u = new Ve(n, this, e)), this._$AV.push(u), a = s[++c];
+        a.type === 2 ? u = new R(n, n.nextSibling, this, e) : a.type === 1 ? u = new a.ctor(n, a.name, a.strings, this, e) : a.type === 6 && (u = new Ve(n, this, e)), this._$AV.push(u), a = s[++l];
       }
       o !== a?.index && (n = b.nextNode(), o++);
     }
@@ -352,12 +352,12 @@ class qe {
     for (const s of this._$AV) s !== void 0 && (s.strings !== void 0 ? (s._$AI(e, s, t), t += s.strings.length - 2) : s._$AI(e[t])), t++;
   }
 }
-class T {
+class R {
   get _$AU() {
     return this._$AM?._$AU ?? this._$Cv;
   }
   constructor(e, t, s, i) {
-    this.type = 2, this._$AH = l, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = s, this.options = i, this._$Cv = i?.isConnected ?? !0;
+    this.type = 2, this._$AH = c, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = s, this.options = i, this._$Cv = i?.isConnected ?? !0;
   }
   get parentNode() {
     let e = this._$AA.parentNode;
@@ -371,7 +371,7 @@ class T {
     return this._$AB;
   }
   _$AI(e, t = this) {
-    e = E(this, e, t), P(e) ? e === l || e == null || e === "" ? (this._$AH !== l && this._$AR(), this._$AH = l) : e !== this._$AH && e !== S && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Ie(e) ? this.k(e) : this._(e);
+    e = E(this, e, t), P(e) ? e === c || e == null || e === "" ? (this._$AH !== c && this._$AR(), this._$AH = c) : e !== this._$AH && e !== S && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Ie(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -380,10 +380,10 @@ class T {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== l && P(this._$AH) ? this._$AA.nextSibling.data = e : this.T(w.createTextNode(e)), this._$AH = e;
+    this._$AH !== c && P(this._$AH) ? this._$AA.nextSibling.data = e : this.T(w.createTextNode(e)), this._$AH = e;
   }
   $(e) {
-    const { values: t, _$litType$: s } = e, i = typeof s == "number" ? this._$AC(e) : (s.el === void 0 && (s.el = R.createElement(ke(s.h, s.h[0]), this.options)), s);
+    const { values: t, _$litType$: s } = e, i = typeof s == "number" ? this._$AC(e) : (s.el === void 0 && (s.el = T.createElement(ke(s.h, s.h[0]), this.options)), s);
     if (this._$AH?._$AD === i) this._$AH.p(t);
     else {
       const n = new qe(i, this), o = n.u(this.options);
@@ -392,13 +392,13 @@ class T {
   }
   _$AC(e) {
     let t = ge.get(e.strings);
-    return t === void 0 && ge.set(e.strings, t = new R(e)), t;
+    return t === void 0 && ge.set(e.strings, t = new T(e)), t;
   }
   k(e) {
     te(this._$AH) || (this._$AH = [], this._$AR());
     const t = this._$AH;
     let s, i = 0;
-    for (const n of e) i === t.length ? t.push(s = new T(this.O(M()), this.O(M()), this, this.options)) : s = t[i], s._$AI(n), i++;
+    for (const n of e) i === t.length ? t.push(s = new R(this.O(M()), this.O(M()), this, this.options)) : s = t[i], s._$AI(n), i++;
     i < t.length && (this._$AR(s && s._$AB.nextSibling, i), t.length = i);
   }
   _$AR(e = this._$AA.nextSibling, t) {
@@ -419,21 +419,21 @@ class j {
     return this._$AM._$AU;
   }
   constructor(e, t, s, i, n) {
-    this.type = 1, this._$AH = l, this._$AN = void 0, this.element = e, this.name = t, this._$AM = i, this.options = n, s.length > 2 || s[0] !== "" || s[1] !== "" ? (this._$AH = Array(s.length - 1).fill(new String()), this.strings = s) : this._$AH = l;
+    this.type = 1, this._$AH = c, this._$AN = void 0, this.element = e, this.name = t, this._$AM = i, this.options = n, s.length > 2 || s[0] !== "" || s[1] !== "" ? (this._$AH = Array(s.length - 1).fill(new String()), this.strings = s) : this._$AH = c;
   }
   _$AI(e, t = this, s, i) {
     const n = this.strings;
     let o = !1;
     if (n === void 0) e = E(this, e, t, 0), o = !P(e) || e !== this._$AH && e !== S, o && (this._$AH = e);
     else {
-      const c = e;
+      const l = e;
       let a, u;
-      for (e = n[0], a = 0; a < n.length - 1; a++) u = E(this, c[s + a], t, a), u === S && (u = this._$AH[a]), o ||= !P(u) || u !== this._$AH[a], u === l ? e = l : e !== l && (e += (u ?? "") + n[a + 1]), this._$AH[a] = u;
+      for (e = n[0], a = 0; a < n.length - 1; a++) u = E(this, l[s + a], t, a), u === S && (u = this._$AH[a]), o ||= !P(u) || u !== this._$AH[a], u === c ? e = c : e !== c && (e += (u ?? "") + n[a + 1]), this._$AH[a] = u;
     }
     o && !i && this.j(e);
   }
   j(e) {
-    e === l ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+    e === c ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 }
 class Be extends j {
@@ -441,7 +441,7 @@ class Be extends j {
     super(...arguments), this.type = 3;
   }
   j(e) {
-    this.element[this.name] = e === l ? void 0 : e;
+    this.element[this.name] = e === c ? void 0 : e;
   }
 }
 class Fe extends j {
@@ -449,7 +449,7 @@ class Fe extends j {
     super(...arguments), this.type = 4;
   }
   j(e) {
-    this.element.toggleAttribute(this.name, !!e && e !== l);
+    this.element.toggleAttribute(this.name, !!e && e !== c);
   }
 }
 class We extends j {
@@ -457,8 +457,8 @@ class We extends j {
     super(e, t, s, i, n), this.type = 5;
   }
   _$AI(e, t = this) {
-    if ((e = E(this, e, t, 0) ?? l) === S) return;
-    const s = this._$AH, i = e === l && s !== l || e.capture !== s.capture || e.once !== s.once || e.passive !== s.passive, n = e !== l && (s === l || i);
+    if ((e = E(this, e, t, 0) ?? c) === S) return;
+    const s = this._$AH, i = e === c && s !== c || e.capture !== s.capture || e.once !== s.once || e.passive !== s.passive, n = e !== c && (s === c || i);
     i && this.element.removeEventListener(this.name, this, s), n && this.element.addEventListener(this.name, this, e), this._$AH = e;
   }
   handleEvent(e) {
@@ -477,13 +477,13 @@ class Ve {
   }
 }
 const Ke = ee.litHtmlPolyfillSupport;
-Ke?.(R, T), (ee.litHtmlVersions ??= []).push("3.3.3");
+Ke?.(T, R), (ee.litHtmlVersions ??= []).push("3.3.3");
 const Ge = (r, e, t) => {
   const s = t?.renderBefore ?? e;
   let i = s._$litPart$;
   if (i === void 0) {
     const n = t?.renderBefore ?? null;
-    s._$litPart$ = i = new T(e.insertBefore(M(), n), n, void 0, t ?? {});
+    s._$litPart$ = i = new R(e.insertBefore(M(), n), n, void 0, t ?? {});
   }
   return i._$AI(r), i;
 };
@@ -569,7 +569,7 @@ const g = {
 function v(r, e, t = 1.8) {
   return De`<svg width=${e} height=${e} viewBox="0 0 24 24" fill="none" stroke-width=${t} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${r}></path></svg>`;
 }
-const Ye = { default_title: "Torrents", description: "Torrents, speeds and controls for a Deluge server.", connecting: "Connecting…", filter_group: "Filter torrents", showing: "Showing {shown} of {total}", count: "{count} torrents" }, Xe = { all: "All", downloading: "Downloading", seeding: "Seeding", paused: "Paused", error: "Errors" }, et = { no_server_title: "No server selected", no_server_detail: "Pick a Deluge server in the card settings.", not_found_title: "Server not found", not_found_detail: "This device is not a loaded Nagare server. Pick another one in the card settings.", unavailable_title: "Server unavailable", unavailable: "Unavailable", last_update: "Last update {time}", never_updated: "Never updated", retry: "Retry" }, tt = { title: "No torrents", all: "Add a torrent in Deluge to see it here.", filtered: "Nothing matches this filter." }, st = { pause: "Pause {name}", resume: "Resume {name}", done_of_size: "{done} of {size}", time_left: "{eta} left", seeds: "{count} seeds", ratio: "Ratio {ratio}", uploaded: "Uploaded {size}", queue_position: "Queue #{position}", queued: "Queued", checking: "Checking", paused: "Paused", error: "Error" }, it = { downloading: "Downloading", seeding: "Seeding", waiting: "Waiting", errors: "Errors" }, rt = { under_minute: "<1 min", minutes: "{minutes} min", hours: "{hours} h", hours_minutes: "{hours} h {minutes} min", days: "{days} d" }, nt = { device_id: "Device", title: "Title (optional)", layout: "Layout", layout_full: "Full list", layout_compact: "Compact list", layout_summary: "Summary tile", filter: "Default filter", sort: "Sort by", sort_attention: "Attention first", sort_name: "Name", sort_progress: "Progress", sort_added: "Recently added", max_items: "Maximum items (visible rows when scrollable)", show_title: "Show title", show_speeds: "Show speeds in the header", show_filters: "Show filter chips", show_progress: "Show progress bars", scrollable: "Scrollable list with all torrents" }, ot = {
+const Ye = { default_title: "Torrents", description: "Torrents, speeds and controls for a Deluge server.", connecting: "Connecting…", filter_group: "Filter torrents", showing: "Showing {shown} of {total}", count: "{count} torrents", count_one: "1 torrent" }, Xe = { all: "All", downloading: "Downloading", seeding: "Seeding", paused: "Paused", error: "Errors" }, et = { no_server_title: "No server selected", no_server_detail: "Pick a Deluge server in the card settings.", not_found_title: "Server not found", not_found_detail: "This device is not a loaded Nagare server. Pick another one in the card settings.", unavailable_title: "Server unavailable", unavailable: "Unavailable", last_update: "Last update {time}", never_updated: "Never updated", retry: "Retry" }, tt = { title: "No torrents", all: "Add a torrent in Deluge to see it here.", filtered: "Nothing matches this filter." }, st = { pause: "Pause {name}", resume: "Resume {name}", done_of_size: "{done} of {size}", time_left: "{eta} left", seeds: "{count} seeds", ratio: "Ratio {ratio}", uploaded: "Uploaded {size}", queue_position: "Queue #{position}", queued: "Queued", checking: "Checking", paused: "Paused", error: "Error" }, it = { downloading: "Downloading", seeding: "Seeding", waiting: "Waiting", errors: "Errors" }, rt = { under_minute: "<1 min", minutes: "{minutes} min", hours: "{hours} h", hours_minutes: "{hours} h {minutes} min", days: "{days} d" }, nt = { device_id: "Device", title: "Title (optional)", layout: "Layout", layout_full: "Full list", layout_compact: "Compact list", layout_summary: "Summary tile", filter: "Default filter", sort: "Sort by", sort_attention: "Attention first", sort_name: "Name", sort_progress: "Progress", sort_added: "Recently added", max_items: "Maximum items (visible rows when scrollable)", show_title: "Show title", show_speeds: "Show speeds in the footer", show_filters: "Show filter chips", show_progress: "Show progress bars", scrollable: "Scrollable list with all torrents" }, ot = {
   card: Ye,
   filter: Xe,
   alert: et,
@@ -711,6 +711,10 @@ const lt = be`
 
   .speed-up {
     stroke: var(--success-color);
+  }
+
+  .chips:first-child {
+    padding-top: 14px;
   }
 
   .chips {
@@ -913,9 +917,17 @@ const lt = be`
   }
 
   .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     padding: 9px 16px 12px;
     border-top: 1px solid var(--divider-color);
     font-size: 12.5px;
+  }
+
+  .footer .speeds {
+    color: var(--primary-text-color);
   }
 
   .summary {
@@ -1043,7 +1055,7 @@ const dt = {
   }
   render() {
     if (!this.hass || !this.config)
-      return l;
+      return c;
     const e = ie(this.hass.locale?.language ?? this.hass.language);
     return h`
       <ha-form
@@ -1219,8 +1231,8 @@ const W = {
         const o = [
           t("row.done_of_size", { done: B(e.done, s), size: i }),
           `↓ ${y(e.download_rate, s)}`
-        ], c = Je(e.eta, t);
-        return c && o.push(t("row.time_left", { eta: c })), o.push(t("row.seeds", { count: e.seeds })), o.join(" · ");
+        ], l = Je(e.eta, t);
+        return l && o.push(t("row.time_left", { eta: l })), o.push(t("row.seeds", { count: e.seeds })), o.join(" · ");
       }
       case "seeding":
         return [
@@ -1252,7 +1264,7 @@ const W = {
     }
   }
   render() {
-    return this.config ? this.config.device_id ? this.errorMessage ? this.renderAlert(this.localize("alert.not_found_title"), this.localize(this.errorMessage), !1) : this.config.layout === "summary" ? this.renderSummary() : this.renderList() : this.renderAlert(this.localize("alert.no_server_title"), this.localize("alert.no_server_detail"), !1) : l;
+    return this.config ? this.config.device_id ? this.errorMessage ? this.renderAlert(this.localize("alert.not_found_title"), this.localize(this.errorMessage), !1) : this.config.layout === "summary" ? this.renderSummary() : this.renderList() : this.renderAlert(this.localize("alert.no_server_title"), this.localize("alert.no_server_detail"), !1) : c;
   }
   renderAlert(e, t, s, i = !1) {
     const n = h`
@@ -1264,7 +1276,7 @@ const W = {
         </div>
         ${s ? h`<button class="retry" ?disabled=${this.isRetrying} @click=${this.retry}>
               ${this.localize("alert.retry")}
-            </button>` : l}
+            </button>` : c}
       </div>
     `;
     return i ? n : h`<ha-card>${n}</ha-card>`;
@@ -1276,31 +1288,31 @@ const W = {
   renderList() {
     const e = this.payload, t = e?.available === !0, s = V.find((a) => a.id === (this.activeFilter ?? this.config.filter)) ?? V[0], i = this.sortTorrents(
       (e?.torrents ?? []).filter((a) => s.kinds.includes(a.kind))
-    ), n = this.config.scrollable === !0, o = n ? i : i.slice(0, this.visibleRows), c = Math.max(this.filterCount(s), i.length);
+    ), n = this.config.scrollable === !0, o = n ? i : i.slice(0, this.visibleRows), l = Math.max(this.filterCount(s), i.length);
     return h`
       <ha-card>
-        ${this.config.show_title || this.config.show_speeds ? h`<div class="header">
-              ${this.config.show_title ? h`<div class="title">${this.cardTitle}</div>` : l}
-              ${this.config.show_speeds ? this.renderSpeeds() : l}
-            </div>` : l}
+        ${this.config.show_title ? h`<div class="header"><div class="title">${this.cardTitle}</div></div>` : c}
         ${e ? t ? h`
-                ${this.config.show_filters ? this.renderChips(s.id) : l}
+                ${this.config.show_filters ? this.renderChips(s.id) : c}
                 ${o.length === 0 ? this.renderEmpty(s.id) : h`<div class="rows ${n ? "is-scrollable" : ""}">
                       ${this.config.layout === "compact" ? this.renderCompactRows(o) : this.renderFullRows(o)}
                     </div>`}
-                ${o.length > 0 && (c > o.length || n && o.length > this.visibleRows) ? h`<div class="footer secondary numeric">
-                      ${c > o.length ? this.localize("card.showing", { shown: o.length, total: c }) : this.localize("card.count", { count: c })}
-                    </div>` : l}
+                <div class="footer secondary numeric">
+                  <span>
+                    ${l > o.length ? this.localize("card.showing", { shown: o.length, total: l }) : this.localize(l === 1 ? "card.count_one" : "card.count", { count: l })}
+                  </span>
+                  ${this.config.show_speeds ? this.renderSpeeds() : c}
+                </div>
               ` : this.renderAlert(this.localize("alert.unavailable_title"), this.unavailableDetail(), !0, !0) : h`<div class="empty secondary"><div class="empty-detail">${this.localize("card.connecting")}</div></div>`}
       </ha-card>
     `;
   }
   renderSpeeds() {
-    const e = this.payload?.available === !0, t = e ? y(this.payload?.download_rate ?? 0, this.language) : "—", s = e ? y(this.payload?.upload_rate ?? 0, this.language) : "—";
+    const e = y(this.payload?.download_rate ?? 0, this.language), t = y(this.payload?.upload_rate ?? 0, this.language);
     return h`
       <div class="speeds numeric">
-        <span><span class="speed-down">${v(g.down, 12, 2.4)}</span>${t}</span>
-        <span><span class="speed-up">${v(g.up, 12, 2.4)}</span>${s}</span>
+        <span><span class="speed-down">${v(g.down, 12, 2.4)}</span>${e}</span>
+        <span><span class="speed-up">${v(g.up, 12, 2.4)}</span>${t}</span>
       </div>
     `;
   }
@@ -1345,7 +1357,7 @@ const W = {
                 <div class="row-name" title=${t.name}>${t.name}</div>
                 ${this.config.show_progress ? h`<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${n}>
                       <div class="progress-fill" style="width:${n}%; background:${K[t.kind]}"></div>
-                    </div>` : l}
+                    </div>` : c}
                 <div class="row-detail secondary numeric">${this.torrentDetail(t)}</div>
               </div>
               <button
@@ -1394,7 +1406,7 @@ const W = {
           <div class="summary-head">
             <div class="summary-disc">${v(g.down, 20)}</div>
             <div>
-              ${this.config.show_title ? h`<div class="summary-title">${this.cardTitle}</div>` : l}
+              ${this.config.show_title ? h`<div class="summary-title">${this.cardTitle}</div>` : c}
               <div class="summary-line secondary numeric">${i}</div>
             </div>
           </div>
@@ -1409,7 +1421,7 @@ const W = {
                     </div>
                   `
     )}
-              </div>` : l}
+              </div>` : c}
         </div>
       </ha-card>
     `;

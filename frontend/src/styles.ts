@@ -99,6 +99,10 @@ export const cardStyles = css`
     stroke: var(--success-color);
   }
 
+  .chips:first-child {
+    padding-top: 14px;
+  }
+
   .chips {
     display: flex;
     flex-wrap: wrap;
@@ -299,9 +303,17 @@ export const cardStyles = css`
   }
 
   .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     padding: 9px 16px 12px;
     border-top: 1px solid var(--divider-color);
     font-size: 12.5px;
+  }
+
+  .footer .speeds {
+    color: var(--primary-text-color);
   }
 
   .summary {
