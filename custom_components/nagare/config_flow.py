@@ -136,11 +136,11 @@ class NagareConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 def number(minimum: int, maximum: int, unit: str | None = None) -> NumberSelector:
-    return NumberSelector(
-        NumberSelectorConfig(
-            min=minimum, max=maximum, step=1, mode=NumberSelectorMode.BOX, unit_of_measurement=unit
-        )
-    )
+    config = NumberSelectorConfig(min=minimum, max=maximum, step=1, mode=NumberSelectorMode.BOX)
+    # The selector rejects an explicit None unit, so the key is only set when there is one.
+    if unit is not None:
+        config["unit_of_measurement"] = unit
+    return NumberSelector(config)
 
 
 class NagareOptionsFlow(OptionsFlowWithReload):
