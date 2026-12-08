@@ -968,12 +968,12 @@ const lt = be`
   }
 
   .stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
     gap: 8px;
   }
 
   .stat {
+    flex: 1 1 0;
     padding: 8px 10px;
     border-radius: 10px;
     background: var(--nagare-soft-wash);
@@ -1004,7 +1004,11 @@ const lt = be`
 
   @media (max-width: 420px) {
     .stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      flex-basis: calc(50% - 4px);
     }
   }
 
@@ -1412,7 +1416,7 @@ const W = {
         tint: "var(--secondary-text-color)"
       },
       { label: this.localize("summary.errors"), value: s?.error ?? 0, tint: "var(--error-color)" }
-    ];
+    ].filter((o) => o.value > 0);
     return h`
       <ha-card>
         <div class="summary">
@@ -1423,7 +1427,7 @@ const W = {
               <div class="summary-line secondary numeric">${i}</div>
             </div>
           </div>
-          ${t ? h`<div class="stats">
+          ${t && n.length > 0 ? h`<div class="stats">
                 ${n.map(
       (o) => h`
                     <div class="stat">

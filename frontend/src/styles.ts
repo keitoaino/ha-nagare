@@ -354,12 +354,12 @@ export const cardStyles = css`
   }
 
   .stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
     gap: 8px;
   }
 
   .stat {
+    flex: 1 1 0;
     padding: 8px 10px;
     border-radius: 10px;
     background: var(--nagare-soft-wash);
@@ -390,7 +390,11 @@ export const cardStyles = css`
 
   @media (max-width: 420px) {
     .stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      flex-basis: calc(50% - 4px);
     }
   }
 

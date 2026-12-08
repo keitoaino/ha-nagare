@@ -511,7 +511,7 @@ export class NagareCard extends LitElement {
         tint: 'var(--secondary-text-color)',
       },
       { label: this.localize('summary.errors'), value: counts?.error ?? 0, tint: 'var(--error-color)' },
-    ];
+    ].filter((stat) => stat.value > 0);
     return html`
       <ha-card>
         <div class="summary">
@@ -522,7 +522,7 @@ export class NagareCard extends LitElement {
               <div class="summary-line secondary numeric">${speedLine}</div>
             </div>
           </div>
-          ${isAvailable
+          ${isAvailable && stats.length > 0
             ? html`<div class="stats">
                 ${stats.map(
                   (stat) => html`
