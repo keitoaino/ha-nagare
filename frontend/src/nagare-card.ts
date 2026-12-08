@@ -401,7 +401,10 @@ export class NagareCard extends LitElement {
   private renderChips(activeId: FilterId): TemplateResult {
     return html`
       <div class="chips" role="group" aria-label=${this.localize('card.filter_group')}>
-        ${FILTERS.map(
+        ${FILTERS.filter(
+          // "All" and the selected filter stay, so the selection is never hidden.
+          (filter) => filter.id === 'all' || filter.id === activeId || this.filterCount(filter) > 0,
+        ).map(
           (filter) => html`
             <button
               class="chip"

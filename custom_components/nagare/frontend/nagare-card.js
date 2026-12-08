@@ -45,7 +45,7 @@ const ze = (r) => new ye(typeof r == "string" ? r : r + "", void 0, X), be = (r,
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Me, defineProperty: Pe, getOwnPropertyDescriptor: Te, getOwnPropertyNames: Re, getOwnPropertySymbols: Oe, getPrototypeOf: Ue } = Object, D = globalThis, oe = D.trustedTypes, He = oe ? oe.emptyScript : "", Ne = D.reactiveElementPolyfillSupport, z = (r, e) => r, G = { toAttribute(r, e) {
+const { is: Me, defineProperty: Pe, getOwnPropertyDescriptor: Te, getOwnPropertyNames: Re, getOwnPropertySymbols: Oe, getPrototypeOf: Ue } = Object, I = globalThis, oe = I.trustedTypes, He = oe ? oe.emptyScript : "", Ne = I.reactiveElementPolyfillSupport, z = (r, e) => r, G = { toAttribute(r, e) {
   switch (e) {
     case Boolean:
       r = r ? He : null;
@@ -74,7 +74,7 @@ const { is: Me, defineProperty: Pe, getOwnPropertyDescriptor: Te, getOwnProperty
   }
   return t;
 } }, we = (r, e) => !Me(r, e), ae = { attribute: !0, type: String, converter: G, reflect: !1, useDefault: !1, hasChanged: we };
-Symbol.metadata ??= Symbol("metadata"), D.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+Symbol.metadata ??= Symbol("metadata"), I.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 let x = class extends HTMLElement {
   static addInitializer(e) {
     this._$Ei(), (this.l ??= []).push(e);
@@ -256,15 +256,15 @@ let x = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-x.elementStyles = [], x.shadowRootOptions = { mode: "open" }, x[z("elementProperties")] = /* @__PURE__ */ new Map(), x[z("finalized")] = /* @__PURE__ */ new Map(), Ne?.({ ReactiveElement: x }), (D.reactiveElementVersions ??= []).push("2.1.2");
+x.elementStyles = [], x.shadowRootOptions = { mode: "open" }, x[z("elementProperties")] = /* @__PURE__ */ new Map(), x[z("finalized")] = /* @__PURE__ */ new Map(), Ne?.({ ReactiveElement: x }), (I.reactiveElementVersions ??= []).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ee = globalThis, le = (r) => r, H = ee.trustedTypes, ce = H ? H.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, xe = "$lit$", $ = `lit$${Math.random().toFixed(9).slice(2)}$`, Ae = "?" + $, Le = `<${Ae}>`, w = document, M = () => w.createComment(""), P = (r) => r === null || typeof r != "object" && typeof r != "function", te = Array.isArray, Ie = (r) => te(r) || typeof r?.[Symbol.iterator] == "function", q = `[ 	
+const ee = globalThis, le = (r) => r, H = ee.trustedTypes, ce = H ? H.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, xe = "$lit$", $ = `lit$${Math.random().toFixed(9).slice(2)}$`, Ae = "?" + $, Le = `<${Ae}>`, w = document, M = () => w.createComment(""), P = (r) => r === null || typeof r != "object" && typeof r != "function", te = Array.isArray, De = (r) => te(r) || typeof r?.[Symbol.iterator] == "function", q = `[ 	
 \f\r]`, k = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, de = /-->/g, he = />/g, _ = RegExp(`>|${q}(?:([^\\s"'>=/]+)(${q}*=${q}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), ue = /'/g, pe = /"/g, Se = /^(?:script|style|textarea|title)$/i, Ee = (r) => (e, ...t) => ({ _$litType$: r, strings: e, values: t }), h = Ee(1), De = Ee(2), S = Symbol.for("lit-noChange"), c = Symbol.for("lit-nothing"), ge = /* @__PURE__ */ new WeakMap(), b = w.createTreeWalker(w, 129);
+\f\r"'\`<>=]|("|')|))|$)`, "g"), ue = /'/g, pe = /"/g, Se = /^(?:script|style|textarea|title)$/i, Ee = (r) => (e, ...t) => ({ _$litType$: r, strings: e, values: t }), h = Ee(1), Ie = Ee(2), S = Symbol.for("lit-noChange"), c = Symbol.for("lit-nothing"), ge = /* @__PURE__ */ new WeakMap(), b = w.createTreeWalker(w, 129);
 function ke(r, e) {
   if (!te(r) || !r.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return ce !== void 0 ? ce.createHTML(e) : e;
@@ -371,7 +371,7 @@ class R {
     return this._$AB;
   }
   _$AI(e, t = this) {
-    e = E(this, e, t), P(e) ? e === c || e == null || e === "" ? (this._$AH !== c && this._$AR(), this._$AH = c) : e !== this._$AH && e !== S && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Ie(e) ? this.k(e) : this._(e);
+    e = E(this, e, t), P(e) ? e === c || e == null || e === "" ? (this._$AH !== c && this._$AR(), this._$AH = c) : e !== this._$AH && e !== S && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : De(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -567,7 +567,7 @@ const g = {
   inbox: "M3 13l3-8h12l3 8M3 13v6h18v-6M3 13h5l1 2h6l1-2h5"
 };
 function v(r, e, t = 1.8) {
-  return De`<svg width=${e} height=${e} viewBox="0 0 24 24" fill="none" stroke-width=${t} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${r}></path></svg>`;
+  return Ie`<svg width=${e} height=${e} viewBox="0 0 24 24" fill="none" stroke-width=${t} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${r}></path></svg>`;
 }
 const Ye = { default_title: "Torrents", description: "Torrents, speeds and controls for a Deluge server.", connecting: "Connecting…", filter_group: "Filter torrents", showing: "Showing {shown} of {total}", count: "{count} torrents", count_one: "1 torrent" }, Xe = { all: "All", downloading: "Downloading", seeding: "Seeding", paused: "Paused", error: "Errors" }, et = { no_server_title: "No server selected", no_server_detail: "Pick a Deluge server in the card settings.", not_found_title: "Server not found", not_found_detail: "This device is not a loaded Nagare server. Pick another one in the card settings.", unavailable_title: "Server unavailable", unavailable: "Unavailable", last_update: "Last update {time}", never_updated: "Never updated", retry: "Retry" }, tt = { title: "No torrents", all: "Add a torrent in Deluge to see it here.", filtered: "Nothing matches this filter." }, st = { pause: "Pause {name}", resume: "Resume {name}", done_of_size: "{done} of {size}", time_left: "{eta} left", seeds: "{count} seeds", ratio: "Ratio {ratio}", uploaded: "Uploaded {size}", queue_position: "Queue #{position}", queued: "Queued", checking: "Checking", paused: "Paused", error: "Error" }, it = { downloading: "Downloading", seeding: "Seeding", waiting: "Waiting", errors: "Errors" }, rt = { under_minute: "<1 min", minutes: "{minutes} min", hours: "{hours} h", hours_minutes: "{hours} h {minutes} min", days: "{days} d" }, nt = { device_id: "Device", title: "Title (optional)", layout: "Layout", layout_full: "Full list", layout_compact: "Compact list", layout_summary: "Summary tile", filter: "Default filter", sort: "Sort by", sort_attention: "Attention first", sort_name: "Name", sort_progress: "Progress", sort_added: "Recently added", max_items: "Maximum items (visible rows when scrollable)", show_title: "Show title", show_speeds: "Show speeds in the footer", show_filters: "Show filter chips", show_progress: "Show progress bars", scrollable: "Scrollable list with all torrents" }, ot = {
   card: Ye,
@@ -1115,7 +1115,7 @@ const W = {
   queued: g.queued,
   checking: g.checking,
   error: g.error
-}, I = class I extends A {
+}, D = class D extends A {
   constructor() {
     super(...arguments), this.pendingIds = /* @__PURE__ */ new Set(), this.isRetrying = !1;
   }
@@ -1320,7 +1320,10 @@ const W = {
   renderChips(e) {
     return h`
       <div class="chips" role="group" aria-label=${this.localize("card.filter_group")}>
-        ${V.map(
+        ${V.filter(
+      // "All" and the selected filter stay, so the selection is never hidden.
+      (t) => t.id === "all" || t.id === e || this.filterCount(t) > 0
+    ).map(
       (t) => h`
             <button
               class="chip"
@@ -1437,7 +1440,7 @@ const W = {
     `;
   }
 };
-I.styles = lt, I.properties = {
+D.styles = lt, D.properties = {
   hass: { attribute: !1 },
   config: { state: !0 },
   payload: { state: !0 },
@@ -1446,7 +1449,7 @@ I.styles = lt, I.properties = {
   errorMessage: { state: !0 },
   isRetrying: { state: !0 }
 };
-let Q = I;
+let Q = D;
 customElements.get("nagare-card") || customElements.define("nagare-card", Q);
 window.customCards = window.customCards ?? [];
 window.customCards.some((r) => r.type === "nagare-card") || window.customCards.push({
