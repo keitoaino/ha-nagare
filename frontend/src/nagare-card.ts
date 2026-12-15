@@ -58,6 +58,8 @@ const KIND_ICONS: Record<TorrentKind, string> = {
   error: iconPaths.error,
 };
 
+const RESUBSCRIBE_DELAY = 5000; // milliseconds
+
 type ResolvedConfig = NagareCardConfig & typeof DEFAULTS;
 type Rendered = TemplateResult | typeof nothing;
 
@@ -84,6 +86,8 @@ export class NagareCard extends LitElement {
 
   private unsubscribe?: Promise<() => Promise<void>>;
   private subscribedDeviceId?: string;
+  private resubscribeTimer?: number;
+  private connection?: HomeAssistant['connection'];
   private localizeLanguage?: string;
   private cachedLocalize?: Localize;
 
@@ -144,6 +148,8 @@ export class NagareCard extends LitElement {
   disconnectedCallback(): void {
     super.disconnectedCallback();
     this.dropSubscription();
+    this.connection?.removeEventListener('ready', this.resubscribe);
+    this.connection = undefined;
   }
 
   private get visibleRows(): number {
@@ -151,7 +157,7 @@ export class NagareCard extends LitElement {
   }
 
   protected updated(changed: PropertyValues): void {
-    if (changed.has('hass') && !this.unsubscribe) {
+    if (changed.has('hass') && !this.unsubscribe && this.resubscribeTimer === undefined) {
       this.resubscribe();
     }
     this.fitScrollHeight();
@@ -175,32 +181,54 @@ export class NagareCard extends LitElement {
   }
 
   private dropSubscription(): void {
+    window.clearTimeout(this.resubscribeTimer);
+    this.resubscribeTimer = undefined;
     this.unsubscribe?.then((unsubscribe) => unsubscribe()).catch(() => undefined);
     this.unsubscribe = undefined;
     this.subscribedDeviceId = undefined;
   }
 
-  private resubscribe(): void {
+  // An arrow function, so it can be added and removed as a connection listener.
+  private resubscribe = (): void => {
+    const previousDeviceId = this.subscribedDeviceId;
     this.dropSubscription();
     const deviceId = this.config?.device_id;
     if (!this.hass || !deviceId || !this.isConnected) {
       return;
     }
-    this.payload = undefined;
-    this.errorMessage = undefined;
+    // Reconnecting to the same server keeps what is on screen until new data arrives.
+    if (previousDeviceId !== deviceId) {
+      this.payload = undefined;
+      this.errorMessage = undefined;
+    }
+    if (!this.connection) {
+      this.connection = this.hass.connection;
+      this.connection.addEventListener('ready', this.resubscribe);
+    }
     this.subscribedDeviceId = deviceId;
-    this.unsubscribe = this.hass.connection.subscribeMessage<NagarePayload>(
+    const subscription = this.hass.connection.subscribeMessage<NagarePayload>(
       (payload) => {
         this.payload = payload;
+        this.errorMessage = undefined;
         this.pendingIds = new Set();
       },
       { type: 'nagare/subscribe', device_id: deviceId },
+      // Home Assistant accepts connections before Nagare has started, when its own
+      // resubscribe would fail for good; the "ready" listener and the timer retry instead.
+      { resubscribe: false },
     );
-    this.unsubscribe.catch(() => {
+    this.unsubscribe = subscription;
+    subscription.catch((error: { code?: unknown }) => {
+      if (this.unsubscribe !== subscription) {
+        return;
+      }
       this.unsubscribe = undefined;
-      this.errorMessage = 'alert.not_found_detail';
+      if (error?.code === 'device_not_found') {
+        this.errorMessage = 'alert.not_found_detail';
+      }
+      this.resubscribeTimer = window.setTimeout(this.resubscribe, RESUBSCRIBE_DELAY);
     });
-  }
+  };
 
   private async retry(): Promise<void> {
     if (!this.hass || !this.config.device_id) {
@@ -342,10 +370,11 @@ export class NagareCard extends LitElement {
   }
 
   private unavailableDetail(payload: NagarePayload): string {
-    const lastUpdate = payload.last_update
-      ? this.localize('alert.last_update', { time: formatTime(payload.last_update, this.language) })
-      : this.localize('alert.never_updated');
-    return `${lastUpdate} · ${payload.host}`;
+    if (!payload.last_update) {
+      return payload.host;
+    }
+    const time = formatTime(payload.last_update, this.language);
+    return `${this.localize('alert.last_update', { time })} · ${payload.host}`;
   }
 
   private renderList(): TemplateResult {

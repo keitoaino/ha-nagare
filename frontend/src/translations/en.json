@@ -23,7 +23,6 @@
     "unavailable_title": "Server unavailable",
     "unavailable": "Unavailable",
     "last_update": "Last update {time}",
-    "never_updated": "Never updated",
     "retry": "Retry"
   },
   "empty": {

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
@@ -201,3 +201,75 @@ async def test_action_error_is_reported(
             blocking=True,
         )
     assert error.value.translation_key == "request_failed"
+
+
+async def test_card_follows_server_that_is_down_at_startup(
+    hass: HomeAssistant,
+    setup_integration: MockConfigEntry,
+    hass_ws_client: WebSocketGenerator,
+    client: MagicMock,
+) -> None:
+    device = device_id(hass, setup_integration)
+    client.get_snapshot.side_effect = DelugeError("timeout")
+    with patch("custom_components.nagare.DelugeClient", return_value=client):
+        await hass.config_entries.async_reload(setup_integration.entry_id)
+        assert setup_integration.state is ConfigEntryState.SETUP_RETRY
+
+        websocket = await hass_ws_client(hass)
+        await websocket.send_json_auto_id({"type": f"{DOMAIN}/subscribe", "device_id": device})
+        assert (await websocket.receive_json())["success"]
+        assert (await websocket.receive_json())["event"] == {
+            "available": False,
+            "host": "192.168.1.4",
+            "last_update": None,
+        }
+
+        client.get_snapshot.side_effect = None
+        await websocket.send_json_auto_id({"type": f"{DOMAIN}/refresh", "device_id": device})
+        messages = []
+        while not messages or messages[-1]["type"] != "result":
+            messages.append(await websocket.receive_json())
+
+    assert messages[-1]["result"] == {"available": True}
+    assert messages[-2]["event"]["available"] is True
+    assert messages[-2]["event"]["counts"]["all"] == 4
+
+
+async def test_retry_reports_server_that_is_still_down(
+    hass: HomeAssistant,
+    setup_integration: MockConfigEntry,
+    hass_ws_client: WebSocketGenerator,
+    client: MagicMock,
+) -> None:
+    device = device_id(hass, setup_integration)
+    client.get_snapshot.side_effect = DelugeError("timeout")
+    with patch("custom_components.nagare.DelugeClient", return_value=client):
+        await hass.config_entries.async_reload(setup_integration.entry_id)
+        websocket = await hass_ws_client(hass)
+        await websocket.send_json_auto_id({"type": f"{DOMAIN}/refresh", "device_id": device})
+        response = await websocket.receive_json()
+    assert response["success"]
+    assert response["result"] == {"available": False}
+
+
+async def test_card_keeps_updating_after_reload(
+    hass: HomeAssistant,
+    setup_integration: MockConfigEntry,
+    hass_ws_client: WebSocketGenerator,
+    client: MagicMock,
+) -> None:
+    websocket = await hass_ws_client(hass)
+    await websocket.send_json_auto_id(
+        {"type": f"{DOMAIN}/subscribe", "device_id": device_id(hass, setup_integration)}
+    )
+    assert (await websocket.receive_json())["success"]
+    assert (await websocket.receive_json())["event"]["available"] is True
+
+    with patch("custom_components.nagare.DelugeClient", return_value=client):
+        await hass.config_entries.async_reload(setup_integration.entry_id)
+    while not (await websocket.receive_json())["event"]["available"]:
+        pass
+
+    client.get_snapshot.return_value.torrents = {}
+    await setup_integration.runtime_data.async_refresh()
+    assert (await websocket.receive_json())["event"]["counts"]["all"] == 0

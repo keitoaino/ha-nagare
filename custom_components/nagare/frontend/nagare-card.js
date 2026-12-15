@@ -3,7 +3,7 @@
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const U = globalThis, Y = U.ShadowRoot && (U.ShadyCSS === void 0 || U.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, X = Symbol(), re = /* @__PURE__ */ new WeakMap();
+const H = globalThis, Y = H.ShadowRoot && (H.ShadyCSS === void 0 || H.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, X = Symbol(), re = /* @__PURE__ */ new WeakMap();
 let ye = class {
   constructor(e, t, s) {
     if (this._$cssResult$ = !0, s !== X) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -32,7 +32,7 @@ const ze = (r) => new ye(typeof r == "string" ? r : r + "", void 0, X), be = (r,
 }, Ce = (r, e) => {
   if (Y) r.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
   else for (const t of e) {
-    const s = document.createElement("style"), i = U.litNonce;
+    const s = document.createElement("style"), i = H.litNonce;
     i !== void 0 && s.setAttribute("nonce", i), s.textContent = t.cssText, r.appendChild(s);
   }
 }, ne = Y ? (r) => r : (r) => r instanceof CSSStyleSheet ? ((e) => {
@@ -45,10 +45,10 @@ const ze = (r) => new ye(typeof r == "string" ? r : r + "", void 0, X), be = (r,
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Me, defineProperty: Pe, getOwnPropertyDescriptor: Te, getOwnPropertyNames: Re, getOwnPropertySymbols: Oe, getPrototypeOf: Ue } = Object, I = globalThis, oe = I.trustedTypes, He = oe ? oe.emptyScript : "", Ne = I.reactiveElementPolyfillSupport, z = (r, e) => r, G = { toAttribute(r, e) {
+const { is: Me, defineProperty: Te, getOwnPropertyDescriptor: Pe, getOwnPropertyNames: Re, getOwnPropertySymbols: Oe, getPrototypeOf: He } = Object, I = globalThis, oe = I.trustedTypes, Ue = oe ? oe.emptyScript : "", Ne = I.reactiveElementPolyfillSupport, z = (r, e) => r, G = { toAttribute(r, e) {
   switch (e) {
     case Boolean:
-      r = r ? He : null;
+      r = r ? Ue : null;
       break;
     case Object:
     case Array:
@@ -85,11 +85,11 @@ let x = class extends HTMLElement {
   static createProperty(e, t = ae) {
     if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
       const s = Symbol(), i = this.getPropertyDescriptor(e, s, t);
-      i !== void 0 && Pe(this.prototype, e, i);
+      i !== void 0 && Te(this.prototype, e, i);
     }
   }
   static getPropertyDescriptor(e, t, s) {
-    const { get: i, set: n } = Te(this.prototype, e) ?? { get() {
+    const { get: i, set: n } = Pe(this.prototype, e) ?? { get() {
       return this[t];
     }, set(o) {
       this[t] = o;
@@ -104,7 +104,7 @@ let x = class extends HTMLElement {
   }
   static _$Ei() {
     if (this.hasOwnProperty(z("elementProperties"))) return;
-    const e = Ue(this);
+    const e = He(this);
     e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
   }
   static finalize() {
@@ -262,7 +262,7 @@ x.elementStyles = [], x.shadowRootOptions = { mode: "open" }, x[z("elementProper
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ee = globalThis, le = (r) => r, H = ee.trustedTypes, ce = H ? H.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, xe = "$lit$", $ = `lit$${Math.random().toFixed(9).slice(2)}$`, Ae = "?" + $, Le = `<${Ae}>`, w = document, M = () => w.createComment(""), P = (r) => r === null || typeof r != "object" && typeof r != "function", te = Array.isArray, De = (r) => te(r) || typeof r?.[Symbol.iterator] == "function", q = `[ 	
+const ee = globalThis, le = (r) => r, U = ee.trustedTypes, ce = U ? U.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, xe = "$lit$", $ = `lit$${Math.random().toFixed(9).slice(2)}$`, Ae = "?" + $, Le = `<${Ae}>`, w = document, M = () => w.createComment(""), T = (r) => r === null || typeof r != "object" && typeof r != "function", te = Array.isArray, De = (r) => te(r) || typeof r?.[Symbol.iterator] == "function", q = `[ 	
 \f\r]`, k = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, de = /-->/g, he = />/g, _ = RegExp(`>|${q}(?:([^\\s"'>=/]+)(${q}*=${q}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), ue = /'/g, pe = /"/g, Se = /^(?:script|style|textarea|title)$/i, Ee = (r) => (e, ...t) => ({ _$litType$: r, strings: e, values: t }), h = Ee(1), Ie = Ee(2), S = Symbol.for("lit-noChange"), c = Symbol.for("lit-nothing"), ge = /* @__PURE__ */ new WeakMap(), b = w.createTreeWalker(w, 129);
 function ke(r, e) {
@@ -281,13 +281,13 @@ const je = (r, e) => {
   }
   return [ke(r, n + (r[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), s];
 };
-class T {
+class P {
   constructor({ strings: e, _$litType$: t }, s) {
     let i;
     this.parts = [];
     let n = 0, o = 0;
     const l = e.length - 1, a = this.parts, [u, p] = je(e, t);
-    if (this.el = T.createElement(u, s), b.currentNode = this.el.content, t === 2 || t === 3) {
+    if (this.el = P.createElement(u, s), b.currentNode = this.el.content, t === 2 || t === 3) {
       const d = this.el.content.firstChild;
       d.replaceWith(...d.childNodes);
     }
@@ -300,7 +300,7 @@ class T {
         if (Se.test(i.tagName)) {
           const d = i.textContent.split($), m = d.length - 1;
           if (m > 0) {
-            i.textContent = H ? H.emptyScript : "";
+            i.textContent = U ? U.emptyScript : "";
             for (let f = 0; f < m; f++) i.append(d[f], M()), b.nextNode(), a.push({ type: 2, index: ++n });
             i.append(d[m], M());
           }
@@ -321,7 +321,7 @@ class T {
 function E(r, e, t = r, s) {
   if (e === S) return e;
   let i = s !== void 0 ? t._$Co?.[s] : t._$Cl;
-  const n = P(e) ? void 0 : e._$litDirective$;
+  const n = T(e) ? void 0 : e._$litDirective$;
   return i?.constructor !== n && (i?._$AO?.(!1), n === void 0 ? i = void 0 : (i = new n(r), i._$AT(r, t, s)), s !== void 0 ? (t._$Co ??= [])[s] = i : t._$Cl = i), i !== void 0 && (e = E(r, i._$AS(r, e.values), i, s)), e;
 }
 class qe {
@@ -371,7 +371,7 @@ class R {
     return this._$AB;
   }
   _$AI(e, t = this) {
-    e = E(this, e, t), P(e) ? e === c || e == null || e === "" ? (this._$AH !== c && this._$AR(), this._$AH = c) : e !== this._$AH && e !== S && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : De(e) ? this.k(e) : this._(e);
+    e = E(this, e, t), T(e) ? e === c || e == null || e === "" ? (this._$AH !== c && this._$AR(), this._$AH = c) : e !== this._$AH && e !== S && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : De(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -380,10 +380,10 @@ class R {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== c && P(this._$AH) ? this._$AA.nextSibling.data = e : this.T(w.createTextNode(e)), this._$AH = e;
+    this._$AH !== c && T(this._$AH) ? this._$AA.nextSibling.data = e : this.T(w.createTextNode(e)), this._$AH = e;
   }
   $(e) {
-    const { values: t, _$litType$: s } = e, i = typeof s == "number" ? this._$AC(e) : (s.el === void 0 && (s.el = T.createElement(ke(s.h, s.h[0]), this.options)), s);
+    const { values: t, _$litType$: s } = e, i = typeof s == "number" ? this._$AC(e) : (s.el === void 0 && (s.el = P.createElement(ke(s.h, s.h[0]), this.options)), s);
     if (this._$AH?._$AD === i) this._$AH.p(t);
     else {
       const n = new qe(i, this), o = n.u(this.options);
@@ -392,7 +392,7 @@ class R {
   }
   _$AC(e) {
     let t = ge.get(e.strings);
-    return t === void 0 && ge.set(e.strings, t = new T(e)), t;
+    return t === void 0 && ge.set(e.strings, t = new P(e)), t;
   }
   k(e) {
     te(this._$AH) || (this._$AH = [], this._$AR());
@@ -424,11 +424,11 @@ class j {
   _$AI(e, t = this, s, i) {
     const n = this.strings;
     let o = !1;
-    if (n === void 0) e = E(this, e, t, 0), o = !P(e) || e !== this._$AH && e !== S, o && (this._$AH = e);
+    if (n === void 0) e = E(this, e, t, 0), o = !T(e) || e !== this._$AH && e !== S, o && (this._$AH = e);
     else {
       const l = e;
       let a, u;
-      for (e = n[0], a = 0; a < n.length - 1; a++) u = E(this, l[s + a], t, a), u === S && (u = this._$AH[a]), o ||= !P(u) || u !== this._$AH[a], u === c ? e = c : e !== c && (e += (u ?? "") + n[a + 1]), this._$AH[a] = u;
+      for (e = n[0], a = 0; a < n.length - 1; a++) u = E(this, l[s + a], t, a), u === S && (u = this._$AH[a]), o ||= !T(u) || u !== this._$AH[a], u === c ? e = c : e !== c && (e += (u ?? "") + n[a + 1]), this._$AH[a] = u;
     }
     o && !i && this.j(e);
   }
@@ -477,7 +477,7 @@ class Ve {
   }
 }
 const Ke = ee.litHtmlPolyfillSupport;
-Ke?.(T, R), (ee.litHtmlVersions ??= []).push("3.3.3");
+Ke?.(P, R), (ee.litHtmlVersions ??= []).push("3.3.3");
 const Ge = (r, e, t) => {
   const s = t?.renderBefore ?? e;
   let i = s._$litPart$;
@@ -569,7 +569,7 @@ const g = {
 function v(r, e, t = 1.8) {
   return Ie`<svg width=${e} height=${e} viewBox="0 0 24 24" fill="none" stroke-width=${t} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${r}></path></svg>`;
 }
-const Ye = { default_title: "Torrents", description: "Torrents, speeds and controls for a Deluge server.", connecting: "Connecting…", filter_group: "Filter torrents", showing: "Showing {shown} of {total}", count: "{count} torrents", count_one: "1 torrent" }, Xe = { all: "All", downloading: "Downloading", seeding: "Seeding", paused: "Paused", error: "Errors" }, et = { no_server_title: "No server selected", no_server_detail: "Pick a Deluge server in the card settings.", not_found_title: "Server not found", not_found_detail: "This device is not a loaded Nagare server. Pick another one in the card settings.", unavailable_title: "Server unavailable", unavailable: "Unavailable", last_update: "Last update {time}", never_updated: "Never updated", retry: "Retry" }, tt = { title: "No torrents", all: "Add a torrent in Deluge to see it here.", filtered: "Nothing matches this filter." }, st = { pause: "Pause {name}", resume: "Resume {name}", done_of_size: "{done} of {size}", time_left: "{eta} left", seeds: "{count} seeds", ratio: "Ratio {ratio}", uploaded: "Uploaded {size}", queue_position: "Queue #{position}", queued: "Queued", checking: "Checking", paused: "Paused", error: "Error" }, it = { downloading: "Downloading", seeding: "Seeding", waiting: "Waiting", errors: "Errors" }, rt = { under_minute: "<1 min", minutes: "{minutes} min", hours: "{hours} h", hours_minutes: "{hours} h {minutes} min", days: "{days} d" }, nt = { device_id: "Device", title: "Title (optional)", layout: "Layout", layout_full: "Full list", layout_compact: "Compact list", layout_summary: "Summary tile", filter: "Default filter", sort: "Sort by", sort_attention: "Attention first", sort_name: "Name", sort_progress: "Progress", sort_added: "Recently added", max_items: "Maximum items (visible rows when scrollable)", show_title: "Show title", show_speeds: "Show speeds in the footer", show_filters: "Show filter chips", show_progress: "Show progress bars", scrollable: "Scrollable list with all torrents" }, ot = {
+const Ye = { default_title: "Torrents", description: "Torrents, speeds and controls for a Deluge server.", connecting: "Connecting…", filter_group: "Filter torrents", showing: "Showing {shown} of {total}", count: "{count} torrents", count_one: "1 torrent" }, Xe = { all: "All", downloading: "Downloading", seeding: "Seeding", paused: "Paused", error: "Errors" }, et = { no_server_title: "No server selected", no_server_detail: "Pick a Deluge server in the card settings.", not_found_title: "Server not found", not_found_detail: "This device is not a loaded Nagare server. Pick another one in the card settings.", unavailable_title: "Server unavailable", unavailable: "Unavailable", last_update: "Last update {time}", retry: "Retry" }, tt = { title: "No torrents", all: "Add a torrent in Deluge to see it here.", filtered: "Nothing matches this filter." }, st = { pause: "Pause {name}", resume: "Resume {name}", done_of_size: "{done} of {size}", time_left: "{eta} left", seeds: "{count} seeds", ratio: "Ratio {ratio}", uploaded: "Uploaded {size}", queue_position: "Queue #{position}", queued: "Queued", checking: "Checking", paused: "Paused", error: "Error" }, it = { downloading: "Downloading", seeding: "Seeding", waiting: "Waiting", errors: "Errors" }, rt = { under_minute: "<1 min", minutes: "{minutes} min", hours: "{hours} h", hours_minutes: "{hours} h {minutes} min", days: "{days} d" }, nt = { device_id: "Device", title: "Title (optional)", layout: "Layout", layout_full: "Full list", layout_compact: "Compact list", layout_summary: "Summary tile", filter: "Default filter", sort: "Sort by", sort_attention: "Attention first", sort_name: "Name", sort_progress: "Progress", sort_added: "Recently added", max_items: "Maximum items (visible rows when scrollable)", show_title: "Show title", show_speeds: "Show speeds in the footer", show_filters: "Show filter chips", show_progress: "Show progress bars", scrollable: "Scrollable list with all torrents" }, ot = {
   card: Ye,
   filter: Xe,
   alert: et,
@@ -1123,9 +1123,28 @@ const W = {
   queued: g.queued,
   checking: g.checking,
   error: g.error
-}, D = class D extends A {
+}, ht = 5e3, D = class D extends A {
   constructor() {
-    super(...arguments), this.pendingIds = /* @__PURE__ */ new Set(), this.isRetrying = !1;
+    super(...arguments), this.pendingIds = /* @__PURE__ */ new Set(), this.isRetrying = !1, this.resubscribe = () => {
+      const e = this.subscribedDeviceId;
+      this.dropSubscription();
+      const t = this.config?.device_id;
+      if (!this.hass || !t || !this.isConnected)
+        return;
+      e !== t && (this.payload = void 0, this.errorMessage = void 0), this.connection || (this.connection = this.hass.connection, this.connection.addEventListener("ready", this.resubscribe)), this.subscribedDeviceId = t;
+      const s = this.hass.connection.subscribeMessage(
+        (i) => {
+          this.payload = i, this.errorMessage = void 0, this.pendingIds = /* @__PURE__ */ new Set();
+        },
+        { type: "nagare/subscribe", device_id: t },
+        // Home Assistant accepts connections before Nagare has started, when its own
+        // resubscribe would fail for good; the "ready" listener and the timer retry instead.
+        { resubscribe: !1 }
+      );
+      this.unsubscribe = s, s.catch((i) => {
+        this.unsubscribe === s && (this.unsubscribe = void 0, i?.code === "device_not_found" && (this.errorMessage = "alert.not_found_detail"), this.resubscribeTimer = window.setTimeout(this.resubscribe, ht));
+      });
+    };
   }
   get language() {
     return this.hass?.locale?.language ?? this.hass?.language ?? "en";
@@ -1157,13 +1176,13 @@ const W = {
     super.connectedCallback(), this.resubscribe();
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), this.dropSubscription();
+    super.disconnectedCallback(), this.dropSubscription(), this.connection?.removeEventListener("ready", this.resubscribe), this.connection = void 0;
   }
   get visibleRows() {
     return Math.max(1, Number(this.config.max_items) || W.max_items);
   }
   updated(e) {
-    e.has("hass") && !this.unsubscribe && this.resubscribe(), this.fitScrollHeight();
+    e.has("hass") && !this.unsubscribe && this.resubscribeTimer === void 0 && this.resubscribe(), this.fitScrollHeight();
   }
   // Rows differ in height by layout and options, so the scroll area is sized from a
   // rendered row rather than a fixed pixel value.
@@ -1175,20 +1194,8 @@ const W = {
     e.style.maxHeight !== n && (e.style.maxHeight = n);
   }
   dropSubscription() {
-    this.unsubscribe?.then((e) => e()).catch(() => {
+    window.clearTimeout(this.resubscribeTimer), this.resubscribeTimer = void 0, this.unsubscribe?.then((e) => e()).catch(() => {
     }), this.unsubscribe = void 0, this.subscribedDeviceId = void 0;
-  }
-  resubscribe() {
-    this.dropSubscription();
-    const e = this.config?.device_id;
-    !this.hass || !e || !this.isConnected || (this.payload = void 0, this.errorMessage = void 0, this.subscribedDeviceId = e, this.unsubscribe = this.hass.connection.subscribeMessage(
-      (t) => {
-        this.payload = t, this.pendingIds = /* @__PURE__ */ new Set();
-      },
-      { type: "nagare/subscribe", device_id: e }
-    ), this.unsubscribe.catch(() => {
-      this.unsubscribe = void 0, this.errorMessage = "alert.not_found_detail";
-    }));
   }
   async retry() {
     if (!(!this.hass || !this.config.device_id)) {
@@ -1292,7 +1299,10 @@ const W = {
     return i ? n : h`<ha-card>${n}</ha-card>`;
   }
   unavailableDetail(e) {
-    return `${e.last_update ? this.localize("alert.last_update", { time: Qe(e.last_update, this.language) }) : this.localize("alert.never_updated")} · ${e.host}`;
+    if (!e.last_update)
+      return e.host;
+    const t = Qe(e.last_update, this.language);
+    return `${this.localize("alert.last_update", { time: t })} · ${e.host}`;
   }
   renderList() {
     const e = this.payload, t = e?.available === !0, s = V.find((a) => a.id === (this.activeFilter ?? this.config.filter)) ?? V[0], i = this.sortTorrents(

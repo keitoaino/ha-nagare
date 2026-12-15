@@ -54,7 +54,13 @@ export interface HassEntityRegistryDisplayEntry {
 
 export interface HomeAssistant {
   connection: {
-    subscribeMessage<T>(callback: (message: T) => void, message: Record<string, unknown>): Promise<() => Promise<void>>;
+    subscribeMessage<T>(
+      callback: (message: T) => void,
+      message: Record<string, unknown>,
+      options?: { resubscribe?: boolean },
+    ): Promise<() => Promise<void>>;
+    addEventListener(event: 'ready', callback: () => void): void;
+    removeEventListener(event: 'ready', callback: () => void): void;
   };
   callService(domain: string, service: string, data?: Record<string, unknown>): Promise<unknown>;
   callWS<T>(message: Record<string, unknown>): Promise<T>;
