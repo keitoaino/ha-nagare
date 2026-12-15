@@ -759,6 +759,10 @@ const lt = be`
     stroke: var(--error-color);
   }
 
+  .alert:first-child {
+    margin-top: 16px;
+  }
+
   .alert svg {
     flex: none;
   }
