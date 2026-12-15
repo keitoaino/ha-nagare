@@ -12,6 +12,7 @@ from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 
 from custom_components.nagare.api import DelugeAuthError, DelugeError
 from custom_components.nagare.const import CARD_URL, DOMAIN
+from custom_components.nagare.helpers import entry_for_device
 
 PREFIX = "deluge_server"
 
@@ -273,3 +274,13 @@ async def test_card_keeps_updating_after_reload(
     client.get_snapshot.return_value.torrents = {}
     await setup_integration.runtime_data.async_refresh()
     assert (await websocket.receive_json())["event"]["counts"]["all"] == 0
+
+
+async def test_device_lookup_uses_no_deprecated_api(
+    hass: HomeAssistant,
+    setup_integration: MockConfigEntry,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    entry = entry_for_device(hass, device_id(hass, setup_integration))
+    assert entry is setup_integration
+    assert "deprecated" not in caplog.text

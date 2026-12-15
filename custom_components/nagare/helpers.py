@@ -13,10 +13,10 @@ def entry_for_device(hass: HomeAssistant, device_id: str) -> NagareConfigEntry |
     device = dr.async_get(hass).async_get(device_id)
     if device is None:
         return None
-    for entry_id in device.config_entries:
-        entry = hass.config_entries.async_get_entry(entry_id)
-        if entry and entry.domain == DOMAIN:
-            return entry
+    # entity.py identifies each device by its config entry ID.
+    for domain, entry_id in device.identifiers:
+        if domain == DOMAIN:
+            return hass.config_entries.async_get_entry(entry_id)
     return None
 
 
