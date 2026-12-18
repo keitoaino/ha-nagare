@@ -4,6 +4,8 @@ import type { TemplateResult } from 'lit';
 export const iconPaths = {
   down: 'M12 5v14M6 13l6 6 6-6',
   up: 'M12 19V5M6 11l6-6 6 6',
+  peers:
+    'M16 20v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1M9 11a3 3 0 100-6 3 3 0 000 6M22 20v-1a4 4 0 00-3-3.9M16 5.1a3 3 0 010 5.8',
   pause: 'M9 6v12M15 6v12',
   play: 'M8 5.5v13l11-6.5z',
   queued: 'M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z',

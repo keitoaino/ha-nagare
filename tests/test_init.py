@@ -121,6 +121,7 @@ async def test_websocket_subscription_sends_card_payload(
 
     payload = (await websocket.receive_json())["event"]
     assert payload["available"] is True
+    assert payload["connections"] == 57
     assert payload["counts"] == {
         "error": 1,
         "downloading": 1,

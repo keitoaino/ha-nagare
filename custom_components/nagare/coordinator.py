@@ -164,6 +164,7 @@ class NagareCoordinator(DataUpdateCoordinator[DelugeSnapshot]):
         return base | {
             "download_rate": snapshot.download_rate,
             "upload_rate": snapshot.upload_rate,
+            "connections": snapshot.connections,
             "counts": counts | {"all": len(torrents)},
             "torrents": torrents[: self.max_torrents],
         }

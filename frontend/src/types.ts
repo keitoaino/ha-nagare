@@ -42,6 +42,7 @@ export interface NagarePayload {
   last_update: string | null;
   download_rate?: number;
   upload_rate?: number;
+  connections?: number | null;
   counts?: Record<TorrentKind | 'all', number>;
   torrents?: Torrent[];
 }

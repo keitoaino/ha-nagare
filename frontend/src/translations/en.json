@@ -6,7 +6,8 @@
     "filter_group": "Filter torrents",
     "showing": "Showing {shown} of {total}",
     "count": "{count} torrents",
-    "count_one": "1 torrent"
+    "count_one": "1 torrent",
+    "connections": "{count} connections"
   },
   "filter": {
     "all": "All",

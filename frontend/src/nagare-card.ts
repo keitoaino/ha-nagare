@@ -419,10 +419,18 @@ export class NagareCard extends LitElement {
   private renderSpeeds(): TemplateResult {
     const down = formatRate(this.payload?.download_rate ?? 0, this.language);
     const up = formatRate(this.payload?.upload_rate ?? 0, this.language);
+    const connections = this.payload?.connections;
     return html`
       <div class="speeds numeric">
         <span><span class="speed-down">${icon(iconPaths.down, 12, 2.4)}</span>${down}</span>
         <span><span class="speed-up">${icon(iconPaths.up, 12, 2.4)}</span>${up}</span>
+        ${typeof connections === 'number'
+          ? html`<span
+              title=${this.localize('card.connections', { count: connections })}
+              aria-label=${this.localize('card.connections', { count: connections })}
+              ><span class="connections" aria-hidden="true">${icon(iconPaths.peers, 12, 2)}</span>${connections}</span
+            >`
+          : nothing}
       </div>
     `;
   }

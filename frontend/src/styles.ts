@@ -93,6 +93,10 @@ export const cardStyles = css`
     gap: 5px;
   }
 
+  .connections {
+    stroke: var(--secondary-text-color);
+  }
+
   .speed-down {
     stroke: var(--accent-color);
   }
@@ -311,8 +315,9 @@ export const cardStyles = css`
   .footer {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px;
+    gap: 4px 12px;
     padding: 9px 16px 12px;
     border-top: 1px solid var(--divider-color);
     font-size: 12.5px;
