@@ -98,6 +98,10 @@
       "all_time_uploaded": {
         "name": "All-time uploaded"
       },
+      "connections": {
+        "name": "Connections",
+        "unit_of_measurement": "connections"
+      },
       "free_space": {
         "name": "Free space"
       }

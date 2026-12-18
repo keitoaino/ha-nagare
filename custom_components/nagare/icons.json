@@ -39,6 +39,9 @@
       "all_time_uploaded": {
         "default": "mdi:upload-multiple"
       },
+      "connections": {
+        "default": "mdi:lan-connect"
+      },
       "free_space": {
         "default": "mdi:harddisk"
       }

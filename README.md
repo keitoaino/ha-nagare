@@ -28,6 +28,7 @@ One device per server, with:
 | Pause all, Resume all | Button |
 | Download speed, Upload speed | Sensor |
 | Downloading, Seeding, Paused, Errored torrents | Sensor |
+| Connections (open peer connections across all torrents) | Sensor |
 | Downloaded this session, Uploaded this session (since the Deluge daemon started) | Sensor |
 | All-time downloaded, All-time uploaded (summed over the torrents still in Deluge) | Sensor |
 | Connection, Free space | Diagnostic |

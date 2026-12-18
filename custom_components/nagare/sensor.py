@@ -102,6 +102,12 @@ SENSORS: tuple[NagareSensorDescription, ...] = (
         value=lambda coordinator: coordinator.all_time_total("total_uploaded"),
     ),
     NagareSensorDescription(
+        key="connections",
+        translation_key="connections",
+        state_class=SensorStateClass.MEASUREMENT,
+        value=lambda coordinator: coordinator.data.connections,
+    ),
+    NagareSensorDescription(
         key="free_space",
         translation_key="free_space",
         device_class=SensorDeviceClass.DATA_SIZE,

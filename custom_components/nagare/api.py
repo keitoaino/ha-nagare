@@ -47,6 +47,7 @@ class DelugeSnapshot:
     download_rate: float
     upload_rate: float
     free_space: int | None
+    connections: int | None
     total_downloaded: int | None
     total_uploaded: int | None
 
@@ -153,6 +154,8 @@ class DelugeClient:
             download_rate=float(stats.get("download_rate", 0)),
             upload_rate=float(stats.get("upload_rate", 0)),
             free_space=stats.get("free_space"),
+            # Open peer connections across all torrents.
+            connections=stats.get("num_connections"),
             total_downloaded=totals.get("total_download"),
             total_uploaded=totals.get("total_upload"),
         )

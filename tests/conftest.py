@@ -75,6 +75,7 @@ def make_snapshot(torrents: dict | None = None) -> DelugeSnapshot:
         download_rate=9_000_000,
         upload_rate=1_200_000,
         free_space=412_000_000_000,
+        connections=57,
         total_downloaded=135_000_000_000,
         total_uploaded=12_700_000_000_000,
     )

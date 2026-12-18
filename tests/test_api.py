@@ -69,7 +69,12 @@ class FakeDeluge:
             "daemon.get_version": lambda: "2.1.1",
             "web.update_ui": lambda: {
                 "connected": True,
-                "stats": {"download_rate": 1000, "upload_rate": 2000, "free_space": 5000},
+                "stats": {
+                    "download_rate": 1000,
+                    "upload_rate": 2000,
+                    "free_space": 5000,
+                    "num_connections": 57,
+                },
                 "torrents": {"aaa": {"name": "ubuntu", "state": "Seeding"}},
             },
             "core.get_session_status": lambda: {"total_download": 10, "total_upload": 20},
@@ -104,6 +109,7 @@ async def test_snapshot_logs_in_and_connects_daemon(
     assert snapshot.download_rate == 1000
     assert snapshot.upload_rate == 2000
     assert snapshot.free_space == 5000
+    assert snapshot.connections == 57
     assert (snapshot.total_downloaded, snapshot.total_uploaded) == (10, 20)
     assert list(snapshot.torrents) == ["aaa"]
 

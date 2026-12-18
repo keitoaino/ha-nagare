@@ -43,6 +43,7 @@ async def test_sensor_states(hass: HomeAssistant, setup_integration: MockConfigE
     assert state("seeding_torrents") == "1"
     assert state("paused_torrents") == "1"
     assert state("errored_torrents") == "1"
+    assert state("connections") == "57"
     assert float(state("download_speed")) == pytest.approx(9.0)
     assert float(state("uploaded_this_session")) == pytest.approx(12.7)
     # Sum over torrents still in Deluge: 1 MB + 3 GB + 0 + missing → 0.003001 TB.
